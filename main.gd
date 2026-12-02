@@ -1,0 +1,88 @@
+extends Node2D
+
+@export var boy_player_scene : PackedScene = preload("res://Players/Player Scenes/boy_player.tscn")
+@export var boy_player2_scene : PackedScene = preload("res://Players/Player Scenes/boy_player2.tscn")
+@export var boy_player3_scene : PackedScene = preload("res://Players/Player Scenes/boy_player3.tscn")
+@export var boy_player4_scene : PackedScene = preload("res://Players/Player Scenes/boy_player4.tscn")
+@export var boy_player5_scene : PackedScene = preload("res://Players/Player Scenes/boy_player5.tscn")
+@export var boy_player6_scene : PackedScene = preload("res://Players/Player Scenes/boy_player6.tscn")
+@export var girl_player_scene : PackedScene = preload("res://Players/Player Scenes/girl_player.tscn")
+@export var girl_player2_scene : PackedScene = preload("res://Players/Player Scenes/girl_player2.tscn")
+@export var girl_player3_scene : PackedScene = preload("res://Players/Player Scenes/girl_player3.tscn")
+@export var girl_player4_scene : PackedScene = preload("res://Players/Player Scenes/girl_player4.tscn")
+@export var girl_player5_scene : PackedScene = preload("res://Players/Player Scenes/girl_player5.tscn")
+@export var girl_player6_scene : PackedScene = preload("res://Players/Player Scenes/girl_player6.tscn")
+@export var girl_player7_scene : PackedScene = preload("res://Players/Player Scenes/girl_player7.tscn")
+@export var girl_player8_scene : PackedScene = preload("res://Players/Player Scenes/girl_player8.tscn")
+
+var players : Array = []
+
+#testing commit functions guthub, testing once again
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var player_options: Array = []
+	player_options.append(boy_player_scene)
+	player_options.append(boy_player2_scene)
+	player_options.append(boy_player3_scene)
+	player_options.append(boy_player4_scene)
+	player_options.append(boy_player5_scene)
+	player_options.append(boy_player6_scene)
+	player_options.append(girl_player_scene)
+	player_options.append(girl_player2_scene)
+	player_options.append(girl_player3_scene)
+	player_options.append(girl_player4_scene)
+	player_options.append(girl_player5_scene)
+	player_options.append(girl_player6_scene)
+	player_options.append(girl_player7_scene)
+	player_options.append(girl_player8_scene)
+	
+	var player_index = randi_range(0, len(player_options) - 1)
+	var player1 = player_options[player_index].instantiate()
+	$".".add_child(player1)
+	player1.position = Vector2(650, 500)
+	player1.initialize()
+	players.append(player1)
+	
+	player_options.remove_at(player_index)
+	player_index = randi_range(0, len(player_options) - 1)
+	var player2 = player_options[player_index].instantiate()
+	$".".add_child(player2)
+	player2.position = Vector2(650, 200)
+	player2.initialize()
+	players.append(player2)
+	
+	player_options.remove_at(player_index)
+	player_index = randi_range(0, len(player_options) - 1)
+	var player3 = player_options[player_index].instantiate()
+	$".".add_child(player3)
+	player3.flip_h = true
+	player3.position = Vector2(1200, 200)
+	player3.initialize()
+	players.append(player3)
+	
+	player_options.remove_at(player_index)
+	player_index = randi_range(0, len(player_options) - 1)
+	var player4 = player_options[player_index].instantiate()
+	$".".add_child(player4)
+	player4.flip_h = true
+	player4.position = Vector2(1200, 500)
+	player4.initialize()
+	players.append(player4)
+	
+	print(players)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_combat_pressed() -> void:
+	for i in range(0, len(players)):
+		players[i].combat_scene()
+
+
+func _on_rp_pressed() -> void:
+	for i in range(0, len(players)):
+		players[i].rp_scene()

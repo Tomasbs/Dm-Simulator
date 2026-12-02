@@ -1,0 +1,61 @@
+extends Node2D
+
+var MAX_SATISFACTION = 100
+var name_options : Array = ["Tomás", "Eduarda", "Gabriela", "Gabrielle", "Luiz Felipe", "Luis Daniel", "José", "Pedro", "Daniel"]
+var player_name : String 
+var into_rp: int
+var combat_lover: int
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+func initialize():
+	var name_index = randi_range(1, len(name_options) - 1)
+	var rp_counter = randi_range(-5 , 5)
+	var combat_counter = randi_range(-5, 5)
+	while rp_counter <= 0 and combat_counter <= 0:
+		rp_counter = randi_range(-5 , 5)
+		combat_counter = randi_range(-5, 5) 
+	into_rp = rp_counter
+	combat_lover = combat_counter
+	player_name = name_options[name_index]
+	$Name_Showcase.text = player_name
+	if $".".flip_h == true:
+		$HUD_Background.position.x = $HUD_Background.position.x * -1 	
+	
+func open_hud():
+	$HUD_Background.show()
+	$HUD_Background/HUD_Text.show()
+	$HUD_Background/HUD_Text.text = "Into RP: " + str(into_rp) + "\nCombat Lover: " + str(combat_lover) 
+	
+func close_hud():
+	$HUD_Background.hide()
+	$HUD_Background/HUD_Text.hide()
+	
+var satisfaction: float = 100:
+	set(value):
+		satisfaction = value
+		_update_progress_bar()
+
+func _update_progress_bar():
+	$ProgressBar.value = (satisfaction/MAX_SATISFACTION) * 100
+	
+func combat_scene():
+	satisfaction += combat_lover * 10
+	if satisfaction > 100:
+		satisfaction = 100
+	elif satisfaction < 0:
+		satisfaction = 0
+	
+func rp_scene():
+	satisfaction += into_rp * 10
+	if satisfaction > 100:
+		satisfaction = 100
+	elif satisfaction < 0:
+		satisfaction = 0

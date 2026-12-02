@@ -1,0 +1,129 @@
+[gd_scene load_steps=16 format=3 uid="uid://bvbsho8ye1luy"]
+
+[ext_resource type="Texture2D" uid="uid://uae4pmi2ae6r" path="res://Sprites/Players/Copy of Medieval Townsfolk 3 Sprite Sheet.png" id="1_463ob"]
+[ext_resource type="Script" path="res://Players/Player Scripts/boy_player_6.gd" id="2_wjno8"]
+[ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_b0xmx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk0oa"]
+atlas = ExtResource("1_463ob")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ylu"]
+atlas = ExtResource("1_463ob")
+region = Rect2(32, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24rx3"]
+atlas = ExtResource("1_463ob")
+region = Rect2(64, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mka01"]
+atlas = ExtResource("1_463ob")
+region = Rect2(96, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc7ls"]
+atlas = ExtResource("1_463ob")
+region = Rect2(128, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kl5dr"]
+atlas = ExtResource("1_463ob")
+region = Rect2(160, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pgc8"]
+atlas = ExtResource("1_463ob")
+region = Rect2(192, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm1ar"]
+atlas = ExtResource("1_463ob")
+region = Rect2(224, 320, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkkf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk0oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ylu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24rx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mka01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jc7ls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl5dr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pgc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm1ar")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7c56"]
+size = Vector2(20, 26.8333)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqmrc"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjahy"]
+bg_color = Color(0.345098, 1, 0, 1)
+
+[node name="Boy_Player6" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_fkkf0")
+autoplay = "default"
+frame_progress = 0.889642
+script = ExtResource("2_wjno8")
+
+[node name="Name_Showcase" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -22.0
+offset_right = 150.0
+offset_bottom = 1.0
+scale = Vector2(0.5, 0.5)
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 3.41667)
+shape = SubResource("RectangleShape2D_j7c56")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -11.5
+offset_top = -24.8333
+offset_right = 62.5
+offset_bottom = -11.8333
+scale = Vector2(0.3, 0.3)
+theme_override_styles/background = SubResource("StyleBoxFlat_lqmrc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kjahy")
+value = 100.0
+show_percentage = false
+
+[node name="HUD_Background" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-27.0417, 3.167)
+scale = Vector2(0.579787, 0.525362)
+texture = ExtResource("3_b0xmx")
+region_enabled = true
+region_rect = Rect2(438.602, 509.631, 47.1485, 46.2348)
+
+[node name="HUD_Text" type="Label" parent="HUD_Background"]
+visible = false
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 69.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
