@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3 uid="uid://bguup55s3gduw"]
+
+[ext_resource type="Script" path="res://Scripts/main.gd" id="1_fefnr"]
+[ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="2_wovxj"]
+
+[node name="Table" type="Node2D"]
+script = ExtResource("1_fefnr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 438.0
+offset_top = 833.0
+offset_right = 1440.0
+offset_bottom = 1027.0
+
+[node name="Combat" type="Button" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Combat"
+
+[node name="RP" type="Button" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RP"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="Player1_Position" type="Marker2D" parent="Markers"]
+position = Vector2(650, 500)
+
+[node name="Player2_Position" type="Marker2D" parent="Markers"]
+position = Vector2(650, 200)
+
+[node name="Player3_Position" type="Marker2D" parent="Markers"]
+position = Vector2(1200, 200)
+
+[node name="Player4_Position" type="Marker2D" parent="Markers"]
+position = Vector2(1200, 500)
+
+[node name="Character1_Poisition" type="Marker2D" parent="Markers"]
+position = Vector2(800, 550)
+
+[node name="Character2_Poisition" type="Marker2D" parent="Markers"]
+position = Vector2(800, 250)
+
+[node name="Character3_Poisition" type="Marker2D" parent="Markers"]
+position = Vector2(1050, 250)
+
+[node name="Character4_Poisition" type="Marker2D" parent="Markers"]
+position = Vector2(1050, 550)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(924, 457.75)
+scale = Vector2(14.303, 20.0735)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(480.086, -0.0206442, 32.3658, 34.3969)
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Combat" to="." method="_on_combat_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/RP" to="." method="_on_rp_pressed"]

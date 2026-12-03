@@ -1,0 +1,164 @@
+[gd_scene load_steps=21 format=3 uid="uid://brr4ayaco05sa"]
+
+[ext_resource type="Texture2D" uid="uid://c65xj5fihlhql" path="res://Sprites/Players/Copy of Adventurer Sprite Sheet v1.5.png" id="1_0jecn"]
+[ext_resource type="Script" path="res://Scripts/Player Scripts/boy_player.gd" id="2_tlr8x"]
+[ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_nfhvv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq7bm"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hls65"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1m60"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj3jy"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qi35"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gadtj"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk2sx"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wsrp"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcrmi"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5keq"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwvph"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50k6f"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jgkh"]
+atlas = ExtResource("1_0jecn")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6wtj6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mq7bm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hls65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1m60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj3jy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qi35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gadtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk2sx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wsrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcrmi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5keq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwvph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50k6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jgkh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxe61"]
+size = Vector2(20, 26.8333)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vapti"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46r6l"]
+bg_color = Color(0.345098, 1, 0, 1)
+
+[node name="Boy_Player" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_6wtj6")
+autoplay = "default"
+frame_progress = 0.429035
+script = ExtResource("2_tlr8x")
+
+[node name="Name_Showcase" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -22.0
+offset_right = 150.0
+offset_bottom = 1.0
+scale = Vector2(0.5, 0.5)
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 3.41667)
+shape = SubResource("RectangleShape2D_fxe61")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -11.5
+offset_top = -24.8333
+offset_right = 62.5
+offset_bottom = -11.8333
+scale = Vector2(0.3, 0.3)
+theme_override_styles/background = SubResource("StyleBoxFlat_vapti")
+theme_override_styles/fill = SubResource("StyleBoxFlat_46r6l")
+value = 100.0
+show_percentage = false
+
+[node name="HUD_Background" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-27.0417, 3.167)
+scale = Vector2(0.579787, 0.525362)
+texture = ExtResource("3_nfhvv")
+region_enabled = true
+region_rect = Rect2(438.602, 509.631, 47.1485, 46.2348)
+
+[node name="HUD_Text" type="Label" parent="HUD_Background"]
+visible = false
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 69.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

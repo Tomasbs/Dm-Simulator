@@ -1,0 +1,101 @@
+[gd_scene load_steps=12 format=3 uid="uid://ckitk3gkureu"]
+
+[ext_resource type="Texture2D" uid="uid://cg66rpo8ine6b" path="res://Sprites/Players/Copy of Dancer Sprite Sheet.png" id="1_8c70i"]
+[ext_resource type="Script" path="res://Scripts/Player Scripts/girl_player_4.gd" id="2_prut8"]
+[ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_rmrxu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhs6u"]
+atlas = ExtResource("1_8c70i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7d4oe"]
+atlas = ExtResource("1_8c70i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_karku"]
+atlas = ExtResource("1_8c70i")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6r7s"]
+atlas = ExtResource("1_8c70i")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smdni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhs6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7d4oe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_karku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6r7s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp5hv"]
+size = Vector2(20, 26.8333)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hep1k"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdnul"]
+bg_color = Color(0.345098, 1, 0, 1)
+
+[node name="Girl_Player4" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_smdni")
+autoplay = "default"
+frame_progress = 0.0043872
+script = ExtResource("2_prut8")
+
+[node name="Name_Showcase" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -22.0
+offset_right = 150.0
+offset_bottom = 1.0
+scale = Vector2(0.5, 0.5)
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 3.41667)
+shape = SubResource("RectangleShape2D_sp5hv")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -11.5
+offset_top = -24.8333
+offset_right = 62.5
+offset_bottom = -11.8333
+scale = Vector2(0.3, 0.3)
+theme_override_styles/background = SubResource("StyleBoxFlat_hep1k")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hdnul")
+value = 100.0
+show_percentage = false
+
+[node name="HUD_Background" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-27.0417, 3.167)
+scale = Vector2(0.579787, 0.525362)
+texture = ExtResource("3_rmrxu")
+region_enabled = true
+region_rect = Rect2(438.602, 509.631, 47.1485, 46.2348)
+
+[node name="HUD_Text" type="Label" parent="HUD_Background"]
+visible = false
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 69.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
