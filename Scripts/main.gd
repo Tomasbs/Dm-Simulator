@@ -96,6 +96,7 @@ func _ready() -> void:
 	var character_index = randi_range(0, len(character_options) - 1)
 	var character1 = character_options[character_index].instantiate()
 	player1.add_child(character1)
+	player1.character = character1
 	character1.position.x += 30
 	character1.position.y += 10
 	character1.initialize()
@@ -105,6 +106,7 @@ func _ready() -> void:
 	character_index = randi_range(0, len(character_options) - 1)
 	var character2 = character_options[character_index].instantiate()
 	player2.add_child(character2)
+	player2.character = character2
 	character2.position.x += 30
 	character2.position.y += 10
 	character2.initialize()
@@ -114,6 +116,7 @@ func _ready() -> void:
 	character_index = randi_range(0, len(character_options) - 1)
 	var character3 = character_options[character_index].instantiate()
 	player3.add_child(character3)
+	player3.character = character3
 	character3.flip_h = true
 	character3.position.x -= 30
 	character3.position.y += 10
@@ -124,6 +127,7 @@ func _ready() -> void:
 	character_index = randi_range(0, len(character_options) - 1)
 	var character4 = character_options[character_index].instantiate()
 	player4.add_child(character4)
+	player4.character = character4
 	character4.flip_h = true
 	character4.position.x -= 30
 	character4.position.y += 10

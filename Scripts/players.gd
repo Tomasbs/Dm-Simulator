@@ -5,6 +5,7 @@ var name_options : Array = ["Tomás", "Eduarda", "Gabriela", "Gabrielle", "Luiz 
 var player_name : String 
 var into_rp: int
 var combat_lover: int
+var character
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,6 +48,7 @@ func _update_progress_bar():
 	$ProgressBar.value = (satisfaction/MAX_SATISFACTION) * 100
 	
 func combat_scene():
+	character.combat_scene()
 	if satisfaction <= 0:
 		satisfaction = 0
 	else:
@@ -57,6 +59,7 @@ func combat_scene():
 			satisfaction = 0
 	
 func rp_scene():
+	character.rp_scene()
 	if satisfaction <= 0:
 		satisfaction = 0
 	else:

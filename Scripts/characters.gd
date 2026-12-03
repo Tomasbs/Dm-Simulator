@@ -21,3 +21,19 @@ var health: float = 100:
 		
 func _update_progress_bar():
 	$ProgressBar.value = (health/MAX_HEALTH) * 100
+
+func combat_scene():
+	var damage_taken = randi_range(0, 100)
+	health -= damage_taken
+	if health > 100:
+		health = 100
+	elif health < 0:
+		health = 0
+
+func rp_scene():
+	var damage_taken = randi_range(0, 100)
+	health += damage_taken
+	if health > 100:
+		health = 100
+	elif health < 0:
+		health = 0
