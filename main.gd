@@ -40,7 +40,7 @@ func _ready() -> void:
 	var player_index = randi_range(0, len(player_options) - 1)
 	var player1 = player_options[player_index].instantiate()
 	$".".add_child(player1)
-	player1.position = Vector2(650, 500)
+	player1.position = $Markers/Player1_Position.position
 	player1.initialize()
 	players.append(player1)
 	
@@ -48,7 +48,7 @@ func _ready() -> void:
 	player_index = randi_range(0, len(player_options) - 1)
 	var player2 = player_options[player_index].instantiate()
 	$".".add_child(player2)
-	player2.position = Vector2(650, 200)
+	player2.position = $Markers/Player2_Position.position
 	player2.initialize()
 	players.append(player2)
 	
@@ -57,7 +57,7 @@ func _ready() -> void:
 	var player3 = player_options[player_index].instantiate()
 	$".".add_child(player3)
 	player3.flip_h = true
-	player3.position = Vector2(1200, 200)
+	player3.position = $Markers/Player3_Position.position
 	player3.initialize()
 	players.append(player3)
 	
@@ -66,7 +66,7 @@ func _ready() -> void:
 	var player4 = player_options[player_index].instantiate()
 	$".".add_child(player4)
 	player4.flip_h = true
-	player4.position = Vector2(1200, 500)
+	player4.position = $Markers/Player4_Position.position
 	player4.initialize()
 	players.append(player4)
 	
