@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://cg585jnxqef5m"]
 
-[ext_resource type="Texture2D" uid="uid://dxqt7ml3wxerl" path="res://Sprites/Characters/Dwarf Necromancer Sprite Sheet.png" id="1_c243s"]
+[ext_resource type="Texture2D" uid="uid://dxqt7ml3wxerl" path="res://Sprites/Characters/Dwarf Necromancer.png" id="1_c243s"]
 [ext_resource type="Script" path="res://Scripts/Character Scripts/character_1.gd" id="2_hgeq0"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_qqp6x"]
 

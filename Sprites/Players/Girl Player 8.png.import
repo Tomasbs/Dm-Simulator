@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cijrbf17vf5d4"
-path="res://.godot/imported/Copy of Old Lady Sprite Sheet.png-a1c44095bdd59d4a61e0693a04f5a602.ctex"
+uid="uid://dwfenxv25c8il"
+path="res://.godot/imported/Girl Player 8.png-b1d53f611849e2b857271f25d8cca763.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Old Lady Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Old Lady Sprite Sheet.png-a1c44095bdd59d4a61e0693a04f5a602.ctex"]
+source_file="res://Sprites/Players/Girl Player 8.png"
+dest_files=["res://.godot/imported/Girl Player 8.png-b1d53f611849e2b857271f25d8cca763.ctex"]
 
 [params]
 

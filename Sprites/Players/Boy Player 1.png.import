@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnqy1oimvs877"
-path="res://.godot/imported/Copy of Medieval Merchants 4 Sprite Sheet.png-0d30fed0c40f9cd9bb82c0817e9ef2aa.ctex"
+uid="uid://c65xj5fihlhql"
+path="res://.godot/imported/Boy Player 1.png-be0e3c7eeda7104a197a29eb29bba795.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Medieval Merchants 4 Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Medieval Merchants 4 Sprite Sheet.png-0d30fed0c40f9cd9bb82c0817e9ef2aa.ctex"]
+source_file="res://Sprites/Players/Boy Player 1.png"
+dest_files=["res://.godot/imported/Boy Player 1.png-be0e3c7eeda7104a197a29eb29bba795.ctex"]
 
 [params]
 

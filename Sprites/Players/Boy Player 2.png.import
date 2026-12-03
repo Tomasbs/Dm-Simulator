@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwfenxv25c8il"
-path="res://.godot/imported/Copy of Villager Female Sprite Sheet.png-fcc70cd5356cef5a80eb8990e8424ecc.ctex"
+uid="uid://cnqy1oimvs877"
+path="res://.godot/imported/Boy Player 2.png-ba14de804f9be7f3a87dd2d07ec51a87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Villager Female Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Villager Female Sprite Sheet.png-fcc70cd5356cef5a80eb8990e8424ecc.ctex"]
+source_file="res://Sprites/Players/Boy Player 2.png"
+dest_files=["res://.godot/imported/Boy Player 2.png-ba14de804f9be7f3a87dd2d07ec51a87.ctex"]
 
 [params]
 

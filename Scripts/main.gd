@@ -16,6 +16,10 @@ extends Node2D
 @export var girl_player8_scene : PackedScene = preload("res://Scenes/Player Scenes/girl_player8.tscn")
 
 @export var character1_scene: PackedScene = preload("res://Scenes/Character Scenes/character1.tscn")
+@export var character2_scene: PackedScene = preload("res://Scenes/Character Scenes/character2.tscn")
+@export var character3_scene: PackedScene = preload("res://Scenes/Character Scenes/character3.tscn")
+@export var character4_scene: PackedScene = preload("res://Scenes/Character Scenes/character4.tscn")
+@export var character5_scene: PackedScene = preload("res://Scenes/Character Scenes/character5.tscn")
 
 var players : Array = []
 var characters: Array = []
@@ -41,6 +45,10 @@ func _ready() -> void:
 	player_options.append(girl_player7_scene)
 	player_options.append(girl_player8_scene)
 	character_options.append(character1_scene)
+	character_options.append(character2_scene)
+	character_options.append(character3_scene)
+	character_options.append(character4_scene)
+	character_options.append(character5_scene)
 	
 	var player_index = randi_range(0, len(player_options) - 1)
 	var player1 = player_options[player_index].instantiate()
@@ -76,33 +84,31 @@ func _ready() -> void:
 	players.append(player4)
 	
 	var character_index = randi_range(0, len(character_options) - 1)
-	#var character1 = character_options[character_index].instantiate()
-	var character1 = character1_scene.instantiate()
+	var character1 = character_options[character_index].instantiate()
 	$".".add_child(character1)
 	character1.position = $Markers/Character1_Poisition.position
 	#character1.initialize()
 	characters.append(character1)
 
 	character_index = randi_range(0, len(character_options) - 1)
-	#var character1 = character_options[character_index].instantiate()
-	var character2 = character1_scene.instantiate()
+	var character2 = character_options[character_index].instantiate()
 	$".".add_child(character2)
 	character2.position = $Markers/Character2_Poisition.position
 	#character1.initialize()
 	characters.append(character2)
 	
 	character_index = randi_range(0, len(character_options) - 1)
-	#var character1 = character_options[character_index].instantiate()
-	var character3 = character1_scene.instantiate()
+	var character3 = character_options[character_index].instantiate()
 	$".".add_child(character3)
+	character3.flip_h = true
 	character3.position = $Markers/Character3_Poisition.position
 	#character1.initialize()
 	characters.append(character3)
 	
 	character_index = randi_range(0, len(character_options) - 1)
-	#var character1 = character_options[character_index].instantiate()
-	var character4 = character1_scene.instantiate()
+	var character4 = character_options[character_index].instantiate()
 	$".".add_child(character4)
+	character4.flip_h = true
 	character4.position = $Markers/Character4_Poisition.position
 	#character1.initialize()
 	characters.append(character4)

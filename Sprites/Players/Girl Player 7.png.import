@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c65xj5fihlhql"
-path="res://.godot/imported/Copy of Adventurer Sprite Sheet v1.5.png-1e0f8b4ebde5de51bfe47c8571b183d2.ctex"
+uid="uid://cijrbf17vf5d4"
+path="res://.godot/imported/Girl Player 7.png-9f945c3c1c594c6662edd1046adff00e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Adventurer Sprite Sheet v1.5.png"
-dest_files=["res://.godot/imported/Copy of Adventurer Sprite Sheet v1.5.png-1e0f8b4ebde5de51bfe47c8571b183d2.ctex"]
+source_file="res://Sprites/Players/Girl Player 7.png"
+dest_files=["res://.godot/imported/Girl Player 7.png-9f945c3c1c594c6662edd1046adff00e.ctex"]
 
 [params]
 

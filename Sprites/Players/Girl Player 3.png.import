@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uae4pmi2ae6r"
-path="res://.godot/imported/Copy of Medieval Townsfolk 3 Sprite Sheet.png-e5508a7c08801f891126f6690ef6661d.ctex"
+uid="uid://bxegob47i7bm6"
+path="res://.godot/imported/Girl Player 3.png-75dbe5cffe82bd57aec03501fa3c4efc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Medieval Townsfolk 3 Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Medieval Townsfolk 3 Sprite Sheet.png-e5508a7c08801f891126f6690ef6661d.ctex"]
+source_file="res://Sprites/Players/Girl Player 3.png"
+dest_files=["res://.godot/imported/Girl Player 3.png-75dbe5cffe82bd57aec03501fa3c4efc.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://dhaahvuk728v7"]
 
-[ext_resource type="Texture2D" uid="uid://cnqy1oimvs877" path="res://Sprites/Players/Copy of Medieval Merchants 4 Sprite Sheet.png" id="1_bese2"]
+[ext_resource type="Texture2D" uid="uid://cnqy1oimvs877" path="res://Sprites/Players/Boy Player 2.png" id="1_bese2"]
 [ext_resource type="Script" path="res://Scripts/Player Scripts/boy_player_2.gd" id="2_djdhi"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_ndlcg"]
 

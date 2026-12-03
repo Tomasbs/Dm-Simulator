@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rs7x2b17t2ur"
-path="res://.godot/imported/Copy of Inn Keeper Sprite Sheet.png-63e6132c4bd11b75534919d38352e7f6.ctex"
+uid="uid://tf5ln0c11034"
+path="res://.godot/imported/Archer Character.png-19719c5e1a5b5767e0d64ad52e66f14c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Inn Keeper Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Inn Keeper Sprite Sheet.png-63e6132c4bd11b75534919d38352e7f6.ctex"]
+source_file="res://Sprites/Characters/Archer Character.png"
+dest_files=["res://.godot/imported/Archer Character.png-19719c5e1a5b5767e0d64ad52e66f14c.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://ckitk3gkureu"]
 
-[ext_resource type="Texture2D" uid="uid://cg66rpo8ine6b" path="res://Sprites/Players/Copy of Dancer Sprite Sheet.png" id="1_8c70i"]
+[ext_resource type="Texture2D" uid="uid://cg66rpo8ine6b" path="res://Sprites/Players/Girl Player 4.png" id="1_8c70i"]
 [ext_resource type="Script" path="res://Scripts/Player Scripts/girl_player_4.gd" id="2_prut8"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_rmrxu"]
 

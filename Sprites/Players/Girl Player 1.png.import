@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxegob47i7bm6"
-path="res://.godot/imported/Copy of Bard Sprite Sheet.png-c5098024bef3cca3e8296ac23be988c8.ctex"
+uid="uid://cb5an8ia7u6tu"
+path="res://.godot/imported/Girl Player 1.png-f9b0920110d151178c530d3b97300c5d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Bard Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Bard Sprite Sheet.png-c5098024bef3cca3e8296ac23be988c8.ctex"]
+source_file="res://Sprites/Players/Girl Player 1.png"
+dest_files=["res://.godot/imported/Girl Player 1.png-f9b0920110d151178c530d3b97300c5d.ctex"]
 
 [params]
 

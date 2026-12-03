@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxqt7ml3wxerl"
-path="res://.godot/imported/Dwarf Necromancer Sprite Sheet.png-4550763b83ebf5b7a9554a303281d94b.ctex"
+uid="uid://swsbh35uveb6"
+path="res://.godot/imported/Warlock Character.png-9ce33f994d6dc606a533cd40a6c593da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Dwarf Necromancer Sprite Sheet.png"
-dest_files=["res://.godot/imported/Dwarf Necromancer Sprite Sheet.png-4550763b83ebf5b7a9554a303281d94b.ctex"]
+source_file="res://Sprites/Characters/Warlock Character.png"
+dest_files=["res://.godot/imported/Warlock Character.png-9ce33f994d6dc606a533cd40a6c593da.ctex"]
 
 [params]
 

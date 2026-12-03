@@ -1,6 +1,6 @@
 [gd_scene load_steps=21 format=3 uid="uid://brr4ayaco05sa"]
 
-[ext_resource type="Texture2D" uid="uid://c65xj5fihlhql" path="res://Sprites/Players/Copy of Adventurer Sprite Sheet v1.5.png" id="1_0jecn"]
+[ext_resource type="Texture2D" uid="uid://c65xj5fihlhql" path="res://Sprites/Players/Boy Player 1.png" id="1_0jecn"]
 [ext_resource type="Script" path="res://Scripts/Player Scripts/boy_player.gd" id="2_tlr8x"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_nfhvv"]
 

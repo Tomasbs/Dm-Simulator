@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c15g311ts4um3"
-path="res://.godot/imported/Copy of Elthen Sprite Sheet.png-7d2e9587379b0d2b937245ca46f2c48d.ctex"
+uid="uid://cg66rpo8ine6b"
+path="res://.godot/imported/Girl Player 4.png-262d1590fff8a8fdfa332fdd2282c6cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Elthen Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Elthen Sprite Sheet.png-7d2e9587379b0d2b937245ca46f2c48d.ctex"]
+source_file="res://Sprites/Players/Girl Player 4.png"
+dest_files=["res://.godot/imported/Girl Player 4.png-262d1590fff8a8fdfa332fdd2282c6cd.ctex"]
 
 [params]
 

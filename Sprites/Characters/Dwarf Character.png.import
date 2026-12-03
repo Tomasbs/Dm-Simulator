@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb5an8ia7u6tu"
-path="res://.godot/imported/Copy of Adventurer Female Sprite Sheet.png-7f3434e907594a4d92eabdf3d65a7054.ctex"
+uid="uid://cn7gd6qkc1iiq"
+path="res://.godot/imported/Dwarf Character.png-600e0a44e07d53992098435726a62809.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Players/Copy of Adventurer Female Sprite Sheet.png"
-dest_files=["res://.godot/imported/Copy of Adventurer Female Sprite Sheet.png-7f3434e907594a4d92eabdf3d65a7054.ctex"]
+source_file="res://Sprites/Characters/Dwarf Character.png"
+dest_files=["res://.godot/imported/Dwarf Character.png-600e0a44e07d53992098435726a62809.ctex"]
 
 [params]
 
