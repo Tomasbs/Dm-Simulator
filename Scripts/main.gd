@@ -20,6 +20,11 @@ extends Node2D
 @export var character3_scene: PackedScene = preload("res://Scenes/Character Scenes/character3.tscn")
 @export var character4_scene: PackedScene = preload("res://Scenes/Character Scenes/character4.tscn")
 @export var character5_scene: PackedScene = preload("res://Scenes/Character Scenes/character5.tscn")
+@export var character6_scene: PackedScene = preload("res://Scenes/Character Scenes/character6.tscn")
+@export var character7_scene: PackedScene = preload("res://Scenes/Character Scenes/character7.tscn")
+@export var character8_scene: PackedScene = preload("res://Scenes/Character Scenes/character8.tscn")
+@export var character9_scene: PackedScene = preload("res://Scenes/Character Scenes/character9.tscn")
+@export var character10_scene: PackedScene = preload("res://Scenes/Character Scenes/character10.tscn")
 
 var players : Array = []
 var characters: Array = []
@@ -49,6 +54,11 @@ func _ready() -> void:
 	character_options.append(character3_scene)
 	character_options.append(character4_scene)
 	character_options.append(character5_scene)
+	character_options.append(character6_scene)
+	character_options.append(character7_scene)
+	character_options.append(character8_scene)
+	character_options.append(character9_scene)
+	character_options.append(character10_scene)
 	
 	var player_index = randi_range(0, len(player_options) - 1)
 	var player1 = player_options[player_index].instantiate()
@@ -85,32 +95,39 @@ func _ready() -> void:
 	
 	var character_index = randi_range(0, len(character_options) - 1)
 	var character1 = character_options[character_index].instantiate()
-	$".".add_child(character1)
-	character1.position = $Markers/Character1_Poisition.position
-	#character1.initialize()
+	player1.add_child(character1)
+	character1.position.x += 30
+	character1.position.y += 10
+	character1.initialize()
 	characters.append(character1)
 
+	character_options.remove_at(character_index)
 	character_index = randi_range(0, len(character_options) - 1)
 	var character2 = character_options[character_index].instantiate()
-	$".".add_child(character2)
-	character2.position = $Markers/Character2_Poisition.position
-	#character1.initialize()
+	player2.add_child(character2)
+	character2.position.x += 30
+	character2.position.y += 10
+	character2.initialize()
 	characters.append(character2)
 	
+	character_options.remove_at(character_index)
 	character_index = randi_range(0, len(character_options) - 1)
 	var character3 = character_options[character_index].instantiate()
-	$".".add_child(character3)
+	player3.add_child(character3)
 	character3.flip_h = true
-	character3.position = $Markers/Character3_Poisition.position
-	#character1.initialize()
+	character3.position.x -= 30
+	character3.position.y += 10
+	character3.initialize()
 	characters.append(character3)
 	
+	character_options.remove_at(character_index)
 	character_index = randi_range(0, len(character_options) - 1)
 	var character4 = character_options[character_index].instantiate()
-	$".".add_child(character4)
+	player4.add_child(character4)
 	character4.flip_h = true
-	character4.position = $Markers/Character4_Poisition.position
-	#character1.initialize()
+	character4.position.x -= 30
+	character4.position.y += 10
+	character4.initialize()
 	characters.append(character4)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
