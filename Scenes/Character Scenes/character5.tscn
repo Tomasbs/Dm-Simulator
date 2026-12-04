@@ -1,8 +1,28 @@
-[gd_scene load_steps=16 format=3 uid="uid://5b41hik663hg"]
+[gd_scene load_steps=21 format=3 uid="uid://5b41hik663hg"]
 
 [ext_resource type="Texture2D" uid="uid://swsbh35uveb6" path="res://Sprites/Characters/Warlock Character.png" id="1_fv66q"]
 [ext_resource type="Script" path="res://Scripts/Character Scripts/character_5.gd" id="2_s7ik7"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_aosh6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwmj8"]
+atlas = ExtResource("1_fv66q")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krpv4"]
+atlas = ExtResource("1_fv66q")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pbig"]
+atlas = ExtResource("1_fv66q")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oijn4"]
+atlas = ExtResource("1_fv66q")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ka3u"]
+atlas = ExtResource("1_fv66q")
+region = Rect2(128, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5eius"]
 atlas = ExtResource("1_fv66q")
@@ -40,6 +60,26 @@ region = Rect2(224, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_hwmj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krpv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pbig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oijn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ka3u")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_5eius")
 }, {
 "duration": 1.0,
@@ -64,7 +104,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_eknky")
 }],
 "loop": true,
-"name": &"default",
+"name": &"Idle",
 "speed": 5.0
 }]
 
@@ -80,8 +120,9 @@ bg_color = Color(0.345098, 1, 0, 1)
 [node name="Character5" type="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s1aty")
-autoplay = "default"
-frame_progress = 0.287071
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.92462
 script = ExtResource("2_s7ik7")
 
 [node name="Name_Showcase" type="Label" parent="."]

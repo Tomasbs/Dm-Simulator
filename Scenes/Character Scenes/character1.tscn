@@ -1,8 +1,32 @@
-[gd_scene load_steps=12 format=3 uid="uid://cg585jnxqef5m"]
+[gd_scene load_steps=18 format=3 uid="uid://cg585jnxqef5m"]
 
 [ext_resource type="Texture2D" uid="uid://dxqt7ml3wxerl" path="res://Sprites/Characters/Dwarf Necromancer.png" id="1_c243s"]
 [ext_resource type="Script" path="res://Scripts/Character Scripts/character_1.gd" id="2_hgeq0"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_qqp6x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jt8m"]
+atlas = ExtResource("1_c243s")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odcw0"]
+atlas = ExtResource("1_c243s")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoi1o"]
+atlas = ExtResource("1_c243s")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk0ml"]
+atlas = ExtResource("1_c243s")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxj8g"]
+atlas = ExtResource("1_c243s")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijovf"]
+atlas = ExtResource("1_c243s")
+region = Rect2(160, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_weebl"]
 atlas = ExtResource("1_c243s")
@@ -24,6 +48,29 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_2jt8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odcw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoi1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk0ml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxj8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijovf")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_weebl")
 }, {
 "duration": 1.0,
@@ -36,7 +83,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_1lubp")
 }],
 "loop": true,
-"name": &"default",
+"name": &"Idle",
 "speed": 5.0
 }]
 
@@ -52,8 +99,9 @@ bg_color = Color(0.345098, 1, 0, 1)
 [node name="Character1" type="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_db1hu")
-autoplay = "default"
-frame_progress = 0.871113
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.146942
 script = ExtResource("2_hgeq0")
 
 [node name="Name_Showcase" type="Label" parent="."]

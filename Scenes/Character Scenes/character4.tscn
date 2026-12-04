@@ -1,8 +1,24 @@
-[gd_scene load_steps=12 format=3 uid="uid://bpii2vrmuww5s"]
+[gd_scene load_steps=16 format=3 uid="uid://bpii2vrmuww5s"]
 
 [ext_resource type="Texture2D" uid="uid://41qmhjgjjh05" path="res://Sprites/Characters/Sorcerer Character.png" id="1_0exje"]
 [ext_resource type="Script" path="res://Scripts/Character Scripts/character_4.gd" id="2_tcmea"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_ejmvc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnjgk"]
+atlas = ExtResource("1_0exje")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s5pk"]
+atlas = ExtResource("1_0exje")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ghx2"]
+atlas = ExtResource("1_0exje")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txciw"]
+atlas = ExtResource("1_0exje")
+region = Rect2(96, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxfn8"]
 atlas = ExtResource("1_0exje")
@@ -24,6 +40,23 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_dnjgk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s5pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ghx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txciw")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_sxfn8")
 }, {
 "duration": 1.0,
@@ -36,7 +69,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_0evnf")
 }],
 "loop": true,
-"name": &"default",
+"name": &"Idle",
 "speed": 5.0
 }]
 
@@ -52,8 +85,9 @@ bg_color = Color(0.345098, 1, 0, 1)
 [node name="Character4" type="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s5amt")
-autoplay = "default"
-frame_progress = 0.559638
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.874788
 script = ExtResource("2_tcmea")
 
 [node name="Name_Showcase" type="Label" parent="."]

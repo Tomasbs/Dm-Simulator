@@ -1,8 +1,32 @@
-[gd_scene load_steps=12 format=3 uid="uid://be1gdvs16856l"]
+[gd_scene load_steps=18 format=3 uid="uid://be1gdvs16856l"]
 
 [ext_resource type="Texture2D" uid="uid://3keioujve6en" path="res://Sprites/Characters/Elven Archer Character.png" id="1_f8jss"]
 [ext_resource type="Script" path="res://Scripts/Character Scripts/character_6.gd" id="2_bko8f"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="3_ryphj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4xbq"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsxn6"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o3sp"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ts62q"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4d65u"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e0gm"]
+atlas = ExtResource("1_f8jss")
+region = Rect2(160, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rm4md"]
 atlas = ExtResource("1_f8jss")
@@ -24,6 +48,29 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_d4xbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsxn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o3sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ts62q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4d65u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8e0gm")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rm4md")
 }, {
 "duration": 1.0,
@@ -36,7 +83,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_og4oy")
 }],
 "loop": true,
-"name": &"default",
+"name": &"Idle",
 "speed": 5.0
 }]
 
@@ -52,8 +99,9 @@ bg_color = Color(0.345098, 1, 0, 1)
 [node name="Character6" type="AnimatedSprite2D"]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_r1tsw")
-autoplay = "default"
-frame_progress = 0.865561
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.141873
 script = ExtResource("2_bko8f")
 
 [node name="Name_Showcase" type="Label" parent="."]
