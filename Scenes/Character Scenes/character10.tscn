@@ -108,7 +108,7 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_ae7om")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.541306
+frame_progress = 0.264765
 offset = Vector2(0, -20)
 script = ExtResource("2_fs60v")
 
