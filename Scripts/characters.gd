@@ -30,6 +30,7 @@ func combat_scene():
 		if health < 0:
 			dead = true
 			$".".animation = "Death"
+			$"..".satisfaction -= 50
 			health = 0
 
 func rp_scene():

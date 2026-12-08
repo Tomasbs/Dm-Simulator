@@ -48,7 +48,6 @@ func _update_progress_bar():
 	$ProgressBar.value = (satisfaction/MAX_SATISFACTION) * 100
 	
 func combat_scene():
-	character.combat_scene()
 	if satisfaction <= 0:
 		satisfaction = 0
 	else:
@@ -57,9 +56,9 @@ func combat_scene():
 			satisfaction = 100
 		elif satisfaction < 0:
 			satisfaction = 0
+	character.combat_scene()
 	
 func rp_scene():
-	character.rp_scene()
 	if satisfaction <= 0:
 		satisfaction = 0
 	else:
@@ -68,3 +67,4 @@ func rp_scene():
 			satisfaction = 100
 		elif satisfaction < 0:
 			satisfaction = 0
+	character.rp_scene()
