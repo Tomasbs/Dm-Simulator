@@ -6,6 +6,7 @@ var player_name : String
 var into_rp: int
 var combat_lover: int
 var character
+var quit = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,24 +48,31 @@ var satisfaction: float = 100:
 func _update_progress_bar():
 	$ProgressBar.value = (satisfaction/MAX_SATISFACTION) * 100
 	
+func quitting():
+	quit = true
+	character.hide()
+	$ProgressBar.hide()
+	while $VisibleOnScreenNotifier2D.is_on_screen():
+		$".".position.y -= 5
+		await get_tree().create_timer(0.01).timeout
+		
+	
 func combat_scene():
-	if satisfaction <= 0:
-		satisfaction = 0
-	else:
+	if quit == false:
 		satisfaction += combat_lover * 10
 		if satisfaction > 100:
 			satisfaction = 100
-		elif satisfaction < 0:
+		elif satisfaction <= 0:
 			satisfaction = 0
-	character.combat_scene()
+			quitting()
+		character.combat_scene()
 	
 func rp_scene():
-	if satisfaction <= 0:
-		satisfaction = 0
-	else:
+	if quit == false:
 		satisfaction += into_rp * 10
 		if satisfaction > 100:
 			satisfaction = 100
-		elif satisfaction < 0:
+		elif satisfaction <= 0:
 			satisfaction = 0
-	character.rp_scene()
+			quitting()
+		character.rp_scene()
