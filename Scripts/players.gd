@@ -1,7 +1,7 @@
 extends Node2D
 
 var MAX_SATISFACTION = 100
-var name_options : Array = ["Tomás", "Eduarda", "Gabriela", "Gabrielle", "Luiz Felipe", "Luis Daniel", "José", "Pedro", "Daniel"]
+var name_options : Array = ["Tomás", "Eduarda", "Gabriela", "Gabrielle", "Luiz Felipe", "Luis Daniel", "José", "Pedro", "Daniel", "Lucas"]
 var player_name : String 
 var into_rp: int
 var combat_lover: int
