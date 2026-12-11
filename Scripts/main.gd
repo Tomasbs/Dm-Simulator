@@ -36,6 +36,9 @@ var buttons: Array = []
 var button_types = ["", "", "", ""]
 var session_index = 0
 var event_index = 0
+var char_intro_index = 0
+var character_intros = false
+var waiting_for_key = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -49,7 +52,18 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if waiting_for_key:
+		if Input.is_key_pressed(KEY_ENTER) and character_intros:
+			waiting_for_key = false
+			character_intros = false
+			await get_tree().create_timer(0.1).timeout
+			characters[char_intro_index].show()
+			if char_intro_index < len(characters) - 1:
+				character_intro(char_intro_index + 1)	
+			else:
+				session_index += 1
+				run_session(sessions[session_index])
+		
 
 func _on_option_1_pressed() -> void:
 	run_scene(button_types[0])
@@ -129,6 +143,7 @@ func player_setup():
 	character1.position.x += 30
 	character1.position.y += 10
 	character1.initialize()
+	character1.hide()
 	characters.append(character1)
 
 	character_options.remove_at(character_index)
@@ -139,6 +154,7 @@ func player_setup():
 	character2.position.x += 30
 	character2.position.y += 10
 	character2.initialize()
+	character2.hide()
 	characters.append(character2)
 	
 	character_options.remove_at(character_index)
@@ -150,6 +166,7 @@ func player_setup():
 	character3.position.x -= 30
 	character3.position.y += 10
 	character3.initialize()
+	character3.hide()
 	characters.append(character3)
 	
 	character_options.remove_at(character_index)
@@ -161,35 +178,38 @@ func player_setup():
 	character4.position.x -= 30
 	character4.position.y += 10
 	character4.initialize()
+	character4.hide()
 	characters.append(character4)
 	
 func session_setup():
 	sessions.append([])
 	sessions.append([])
-	sessions[0].append(["RP", "Combat"])
-	sessions[0].append(["Combat", "RP"])
+	sessions[0].append("Character Introductions")
 	sessions[1].append(["RP", "Combat"])
-	print(sessions)
+	sessions[1].append(["RP", "Combat"])
 	
 func run_session(session):
-	$Session_Tracker.text = "Session: " + str(session_index + 1)
-	run_event(session[event_index])
+	$Session_Tracker.text = "Session: " + str(session_index)
+	if session[event_index] is Array:
+		run_choice(session[event_index])
+	elif session[event_index] is String:
+		run_event(session[event_index])
 		
-func run_event(event):
-	for i in range(0, len(event)):
-		buttons[i].text = event[i]
-		button_types[i] = event[i]
-	if len(event) == 1:
+func run_choice(choice):
+	for i in range(0, len(choice)):
+		buttons[i].text = choice[i]
+		button_types[i] = choice[i]
+	if len(choice) == 1:
 		buttons[0].show()
 		buttons[1].hide()
 		buttons[2].hide()
 		buttons[3].hide()
-	elif len(event) == 2:
+	elif len(choice) == 2:
 		buttons[0].show()
 		buttons[1].show()
 		buttons[2].hide()
 		buttons[3].hide()
-	elif len(event) == 3:
+	elif len(choice) == 3:
 		buttons[0].show()
 		buttons[1].show()
 		buttons[2].show()
@@ -214,9 +234,19 @@ func run_scene(scene_type):
 	button_types = ["", "", "", ""]
 	if event_index < len(sessions[session_index]) - 1:
 		event_index += 1
-		run_event(sessions[session_index][event_index])
+		run_choice(sessions[session_index][event_index])
 	elif session_index < len(sessions) - 1:
 		event_index = 0
 		session_index += 1
 		run_session(sessions[session_index])
+		
+func run_event(event):
+	if event == "Character Introductions":
+		character_intro(0)
+		
+func character_intro(index):
+	char_intro_index = index
+	character_intros = true
+	waiting_for_key = true
+	
 		
