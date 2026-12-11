@@ -28,13 +28,42 @@ extends Node2D
 
 var players : Array = []
 var characters: Array = []
+var player_options: Array = []
+var character_options: Array = []
+var sessions: Array = []
+var event_options: Array = []
+var buttons: Array = []
+var button_types = ["", "", "", ""]
+var session_index = 0
+var event_index = 0
 
-#Once again we are testing, we are testing it
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var player_options: Array = []
-	var character_options: Array = []
+	buttons = [$"CanvasLayer/HBoxContainer/Option 1", $"CanvasLayer/HBoxContainer/Option 2", $"CanvasLayer/HBoxContainer/Option 3", $"CanvasLayer/HBoxContainer/Option 4"]
+	player_setup()
+	session_setup()
+	run_session(sessions[session_index])
+	
+	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func _on_option_1_pressed() -> void:
+	run_scene(button_types[0])
+
+func _on_option_2_pressed() -> void:
+	run_scene(button_types[1])
+	
+func _on_option_3_pressed() -> void:
+	run_scene(button_types[2])
+	
+func _on_option_4_pressed() -> void:
+	run_scene(button_types[3])
+		
+func player_setup():
 	player_options.append(boy_player_scene)
 	player_options.append(boy_player2_scene)
 	player_options.append(boy_player3_scene)
@@ -133,17 +162,61 @@ func _ready() -> void:
 	character4.position.y += 10
 	character4.initialize()
 	characters.append(character4)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_combat_pressed() -> void:
-	for i in range(0, len(players)):
-		players[i].combat_scene()
-
-
-func _on_rp_pressed() -> void:
-	for i in range(0, len(players)):
-		players[i].rp_scene()
+	
+func session_setup():
+	sessions.append([])
+	sessions.append([])
+	sessions[0].append(["RP", "Combat"])
+	sessions[0].append(["Combat", "RP"])
+	sessions[1].append(["RP", "Combat"])
+	print(sessions)
+	
+func run_session(session):
+	$Session_Tracker.text = "Session: " + str(session_index + 1)
+	run_event(session[event_index])
+		
+func run_event(event):
+	for i in range(0, len(event)):
+		buttons[i].text = event[i]
+		button_types[i] = event[i]
+	if len(event) == 1:
+		buttons[0].show()
+		buttons[1].hide()
+		buttons[2].hide()
+		buttons[3].hide()
+	elif len(event) == 2:
+		buttons[0].show()
+		buttons[1].show()
+		buttons[2].hide()
+		buttons[3].hide()
+	elif len(event) == 3:
+		buttons[0].show()
+		buttons[1].show()
+		buttons[2].show()
+		buttons[3].hide()
+	else:
+		buttons[0].show()
+		buttons[1].show()
+		buttons[2].show()
+		buttons[3].show()
+		
+func run_scene(scene_type):
+	if scene_type == "RP":
+		for i in range(len(players)):
+			players[i].rp_scene()
+	elif scene_type == "Combat":
+		for i in range(len(players)):
+			players[i].combat_scene()
+	buttons[0].hide()
+	buttons[1].hide()
+	buttons[2].hide()
+	buttons[3].hide()
+	button_types = ["", "", "", ""]
+	if event_index < len(sessions[session_index]) - 1:
+		event_index += 1
+		run_event(sessions[session_index][event_index])
+	elif session_index < len(sessions) - 1:
+		event_index = 0
+		session_index += 1
+		run_session(sessions[session_index])
+		

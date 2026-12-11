@@ -14,15 +14,26 @@ offset_top = 833.0
 offset_right = 1440.0
 offset_bottom = 1027.0
 
-[node name="Combat" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="Option 1" type="Button" parent="CanvasLayer/HBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Combat"
+text = "Testing"
 
-[node name="RP" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="Option 2" type="Button" parent="CanvasLayer/HBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-text = "RP"
+
+[node name="Option 3" type="Button" parent="CanvasLayer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Option 4" type="Button" parent="CanvasLayer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Markers" type="Node2D" parent="."]
 
@@ -45,5 +56,13 @@ texture = ExtResource("2_wovxj")
 region_enabled = true
 region_rect = Rect2(480.086, -0.0206442, 32.3658, 34.3969)
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Combat" to="." method="_on_combat_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/RP" to="." method="_on_rp_pressed"]
+[node name="Session_Tracker" type="Label" parent="."]
+offset_left = 1529.0
+offset_top = 11.0
+offset_right = 1922.0
+offset_bottom = 187.0
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 3" to="." method="_on_option_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 4" to="." method="_on_option_4_pressed"]

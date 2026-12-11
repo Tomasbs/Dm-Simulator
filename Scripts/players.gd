@@ -68,6 +68,7 @@ func combat_scene():
 		character.combat_scene()
 	
 func rp_scene():
+	print("WHAT")
 	if quit == false:
 		satisfaction += into_rp * 10
 		if satisfaction > 100:
