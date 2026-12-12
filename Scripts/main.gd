@@ -42,6 +42,8 @@ var random_event = false
 var random_event_text = ""
 var waiting_for_key = false
 var next_event = false
+var character_dead
+var character_dead_index
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
@@ -61,10 +63,13 @@ func _process(delta: float) -> void:
 			character_intros = false
 			await get_tree().create_timer(0.1).timeout
 			characters[char_intro_index].show()
-			if char_intro_index < len(characters) - 1:
-				character_intro(char_intro_index + 1)	
+			if not character_dead:
+				if char_intro_index < len(characters) - 1:
+					character_intro(char_intro_index + 1)	
+				else:
+					session_index += 1
+					run_session(sessions[session_index])
 			else:
-				session_index += 1
 				run_session(sessions[session_index])
 		elif Input.is_action_just_pressed("Next_Text") and random_event:
 			waiting_for_key = false
@@ -128,83 +133,14 @@ func player_setup():
 	character_options.append(character9_scene)
 	character_options.append(character10_scene)
 	
-	var player_index = randi_range(0, len(player_options) - 1)
-	var player1 = player_options[player_index].instantiate()
-	$".".add_child(player1)
-	player1.position = $Markers/Player1_Position.position
-	player1.initialize()
-	players.append(player1)
-	
-	player_options.remove_at(player_index)
-	player_index = randi_range(0, len(player_options) - 1)
-	var player2 = player_options[player_index].instantiate()
-	$".".add_child(player2)
-	player2.position = $Markers/Player2_Position.position
-	player2.initialize()
-	players.append(player2)
-	
-	player_options.remove_at(player_index)
-	player_index = randi_range(0, len(player_options) - 1)
-	var player3 = player_options[player_index].instantiate()
-	$".".add_child(player3)
-	player3.flip_h = true
-	player3.position = $Markers/Player3_Position.position
-	player3.initialize()
-	players.append(player3)
-	
-	player_options.remove_at(player_index)
-	player_index = randi_range(0, len(player_options) - 1)
-	var player4 = player_options[player_index].instantiate()
-	$".".add_child(player4)
-	player4.flip_h = true
-	player4.position = $Markers/Player4_Position.position
-	player4.initialize()
-	players.append(player4)
-	
-	var character_index = randi_range(0, len(character_options) - 1)
-	var character1 = character_options[character_index].instantiate()
-	player1.add_child(character1)
-	player1.character = character1
-	character1.position.x += 30
-	character1.position.y += 10
-	character1.initialize()
-	character1.hide()
-	characters.append(character1)
-
-	character_options.remove_at(character_index)
-	character_index = randi_range(0, len(character_options) - 1)
-	var character2 = character_options[character_index].instantiate()
-	player2.add_child(character2)
-	player2.character = character2
-	character2.position.x += 30
-	character2.position.y += 10
-	character2.initialize()
-	character2.hide()
-	characters.append(character2)
-	
-	character_options.remove_at(character_index)
-	character_index = randi_range(0, len(character_options) - 1)
-	var character3 = character_options[character_index].instantiate()
-	player3.add_child(character3)
-	player3.character = character3
-	character3.flip_h = true
-	character3.position.x -= 30
-	character3.position.y += 10
-	character3.initialize()
-	character3.hide()
-	characters.append(character3)
-	
-	character_options.remove_at(character_index)
-	character_index = randi_range(0, len(character_options) - 1)
-	var character4 = character_options[character_index].instantiate()
-	player4.add_child(character4)
-	player4.character = character4
-	character4.flip_h = true
-	character4.position.x -= 30
-	character4.position.y += 10
-	character4.initialize()
-	character4.hide()
-	characters.append(character4)
+	player_generation(0)
+	player_generation(1)
+	player_generation(2)
+	player_generation(3)
+	character_generation(players[0])
+	character_generation(players[1])
+	character_generation(players[2])
+	character_generation(players[3])
 	
 func session_setup():
 	sessions.append([])
@@ -220,14 +156,22 @@ func session_setup():
 	session_randomizer(sessions[4])
 	session_randomizer(sessions[5])
 	
-	
-	
 func run_session(session):
+	character_dead = false
+	for i in range(0, len(players)):
+		if players[i].character.dead:
+			character_dead = true
+			character_dead_index = i
 	$Session_Tracker.text = "Session: " + str(session_index)
-	if session[event_index] is Array:
-		run_choice(session[event_index])
-	elif session[event_index] is String:
-		run_event(session[event_index])
+	if character_dead:
+		players[character_dead_index].character.queue_free()
+		character_generation(players[character_dead_index])
+		character_intro(character_dead_index)
+	else:
+		if session[event_index] is Array:
+			run_choice(session[event_index])
+		elif session[event_index] is String:
+			run_event(session[event_index])
 		
 func run_choice(choice):
 	$Event_Tracker.text = str(choice)
@@ -258,10 +202,12 @@ func run_choice(choice):
 func run_scene(scene_type):
 	if scene_type == "RP":
 		for i in range(len(players)):
-			players[i].rp_scene()
+			if not players[i].character.dead and players[i].satisfaction > 0:
+				players[i].rp_scene()
 	elif scene_type == "Combat":
 		for i in range(len(players)):
-			players[i].combat_scene()
+			if not players[i].character.dead and players[i].satisfaction > 0:
+				players[i].combat_scene()
 	buttons[0].hide()
 	buttons[1].hide()
 	buttons[2].hide()
@@ -301,6 +247,47 @@ func session_randomizer(session):
 		else:
 			var random_event_index = randi_range(0, len(random_events) -1)
 			session.append(random_events[random_event_index])
-		
+
+func player_generation(index):
+	var player_index = randi_range(0, len(player_options) - 1)
+	var player = player_options[player_index].instantiate()
+	$".".add_child(player)
+	if index == 0:
+		player.position = $Markers/Player1_Position.position
+	elif index == 1:
+		player.position = $Markers/Player2_Position.position
+	elif index == 2:
+		player.flip_h = true
+		player.position = $Markers/Player3_Position.position
+	elif index == 3:
+		player.flip_h = true
+		player.position = $Markers/Player4_Position.position
+	player.initialize()
+	players.append(player)
+	
+func character_generation(player):
+	var character_index = randi_range(0, len(character_options) - 1)
+	var character = character_options[character_index].instantiate()
+	player.add_child(character)
+	player.character = character
+	if not character_dead:
+		characters.append(character)
+	else:
+		characters[character_dead_index] = character
+	if player.position.x < 800:
+		character.position.x += 30
+	else:
+		character.flip_h = true
+		character.position.x -= 30
+	character.position.y += 10
+	character.initialize()
+	character.hide()
+	
+	
+	
+	
+	
+	
+			
 	
 		
