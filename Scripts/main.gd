@@ -38,8 +38,11 @@ var session_index = 0
 var event_index = 0
 var char_intro_index = 0
 var character_intros = false
+var random_event = false
+var random_event_text = ""
 var waiting_for_key = false
-
+var next_event = false
+var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -53,7 +56,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if waiting_for_key:
-		if Input.is_key_pressed(KEY_ENTER) and character_intros:
+		if Input.is_action_just_pressed("Next_Text") and character_intros:
 			waiting_for_key = false
 			character_intros = false
 			await get_tree().create_timer(0.1).timeout
@@ -63,7 +66,29 @@ func _process(delta: float) -> void:
 			else:
 				session_index += 1
 				run_session(sessions[session_index])
-		
+		elif Input.is_action_just_pressed("Next_Text") and random_event:
+			waiting_for_key = false
+			random_event = false
+			if random_event_text[9] == "I":
+				players[int(random_event_text[7])-1].satisfaction += randi_range(20, 40)
+			elif random_event_text[9] == "D":
+				players[int(random_event_text[7])-1].satisfaction -= randi_range(20, 40)
+				Input.action_release("Next_Text")
+			waiting_for_key = true
+			next_event = true
+		elif Input.is_action_just_pressed("Next_Text") and next_event:
+			waiting_for_key = false
+			next_event = false
+			if event_index < len(sessions[session_index]) - 1:
+				event_index += 1
+				if sessions[session_index][event_index] is Array:
+					run_choice(sessions[session_index][event_index])
+				elif sessions[session_index][event_index] is String:
+					run_event(sessions[session_index][event_index])
+			elif session_index < len(sessions) - 1:
+				event_index = 0
+				session_index += 1
+				run_session(sessions[session_index])
 
 func _on_option_1_pressed() -> void:
 	run_scene(button_types[0])
@@ -182,11 +207,22 @@ func player_setup():
 	characters.append(character4)
 	
 func session_setup():
+	var random_event_index = randi_range(0, len(random_events))
 	sessions.append([])
 	sessions.append([])
 	sessions[0].append("Character Introductions")
+	sessions[1].append(random_events[random_event_index])
+	sessions[1].append(["RP", "Combat"])
+	random_event_index = randi_range(0, len(random_events))
+	sessions[1].append(random_events[random_event_index])
+	sessions[1].append(["RP", "Combat"])
+	random_event_index = randi_range(0, len(random_events))
+	sessions[1].append(random_events[random_event_index])
 	sessions[1].append(["RP", "Combat"])
 	sessions[1].append(["RP", "Combat"])
+	sessions[1].append(["RP", "Combat"])
+	
+	
 	
 func run_session(session):
 	$Session_Tracker.text = "Session: " + str(session_index)
@@ -196,6 +232,7 @@ func run_session(session):
 		run_event(session[event_index])
 		
 func run_choice(choice):
+	$Event_Tracker.text = str(choice)
 	for i in range(0, len(choice)):
 		buttons[i].text = choice[i]
 		button_types[i] = choice[i]
@@ -234,15 +271,24 @@ func run_scene(scene_type):
 	button_types = ["", "", "", ""]
 	if event_index < len(sessions[session_index]) - 1:
 		event_index += 1
-		run_choice(sessions[session_index][event_index])
+		if sessions[session_index][event_index] is Array:
+			run_choice(sessions[session_index][event_index])
+		elif sessions[session_index][event_index] is String:
+			run_event(sessions[session_index][event_index])
 	elif session_index < len(sessions) - 1:
 		event_index = 0
 		session_index += 1
 		run_session(sessions[session_index])
 		
 func run_event(event):
+	$Event_Tracker.text = event
 	if event == "Character Introductions":
 		character_intro(0)
+	elif event.substr(0, 6) == "Player":
+		random_event_text = event
+		random_event = true
+		waiting_for_key = true
+		
 		
 func character_intro(index):
 	char_intro_index = index

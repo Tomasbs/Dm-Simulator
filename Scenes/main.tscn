@@ -56,6 +56,12 @@ texture = ExtResource("2_wovxj")
 region_enabled = true
 region_rect = Rect2(480.086, -0.0206442, 32.3658, 34.3969)
 
+[node name="Event_Tracker" type="Label" parent="."]
+offset_left = 1607.0
+offset_top = 284.0
+offset_right = 1919.0
+offset_bottom = 563.0
+
 [node name="Session_Tracker" type="Label" parent="."]
 offset_left = 1529.0
 offset_top = 11.0
