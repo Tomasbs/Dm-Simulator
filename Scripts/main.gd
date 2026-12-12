@@ -207,20 +207,18 @@ func player_setup():
 	characters.append(character4)
 	
 func session_setup():
-	var random_event_index = randi_range(0, len(random_events))
+	sessions.append([])
+	sessions.append([])
+	sessions.append([])
+	sessions.append([])
 	sessions.append([])
 	sessions.append([])
 	sessions[0].append("Character Introductions")
-	sessions[1].append(random_events[random_event_index])
-	sessions[1].append(["RP", "Combat"])
-	random_event_index = randi_range(0, len(random_events))
-	sessions[1].append(random_events[random_event_index])
-	sessions[1].append(["RP", "Combat"])
-	random_event_index = randi_range(0, len(random_events))
-	sessions[1].append(random_events[random_event_index])
-	sessions[1].append(["RP", "Combat"])
-	sessions[1].append(["RP", "Combat"])
-	sessions[1].append(["RP", "Combat"])
+	session_randomizer(sessions[1])
+	session_randomizer(sessions[2])
+	session_randomizer(sessions[3])
+	session_randomizer(sessions[4])
+	session_randomizer(sessions[5])
 	
 	
 	
@@ -289,10 +287,20 @@ func run_event(event):
 		random_event = true
 		waiting_for_key = true
 		
-		
 func character_intro(index):
 	char_intro_index = index
 	character_intros = true
 	waiting_for_key = true
+	
+func session_randomizer(session):
+	var random_event_chance
+	for i in range(4):
+		random_event_chance = randi_range(0, 9)
+		if random_event_chance <= 7:
+			session.append(["Combat", "RP"])
+		else:
+			var random_event_index = randi_range(0, len(random_events) -1)
+			session.append(random_events[random_event_index])
+		
 	
 		
