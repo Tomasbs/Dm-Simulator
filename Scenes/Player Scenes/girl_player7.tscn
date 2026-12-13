@@ -58,9 +58,9 @@ script = ExtResource("2_pt2w1")
 
 [node name="Name_Showcase" type="Label" parent="."]
 offset_left = -55.0
-offset_top = -22.0
+offset_top = -17.0
 offset_right = 145.0
-offset_bottom = 1.0
+offset_bottom = 6.0
 scale = Vector2(0.5, 0.5)
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -73,9 +73,9 @@ shape = SubResource("RectangleShape2D_obfaa")
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
 offset_left = -11.5
-offset_top = -24.8333
+offset_top = -19.0
 offset_right = 62.5
-offset_bottom = -11.8333
+offset_bottom = -6.0
 scale = Vector2(0.3, 0.3)
 theme_override_styles/background = SubResource("StyleBoxFlat_5xh0c")
 theme_override_styles/fill = SubResource("StyleBoxFlat_0dyhm")

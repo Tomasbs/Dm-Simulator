@@ -49,6 +49,9 @@ position = Vector2(1200, 200)
 [node name="Player4_Position" type="Marker2D" parent="Markers"]
 position = Vector2(1200, 500)
 
+[node name="Player5_Position" type="Marker2D" parent="Markers"]
+position = Vector2(650, 400)
+
 [node name="Table" type="Sprite2D" parent="."]
 position = Vector2(924, 457.75)
 scale = Vector2(14.303, 20.0735)

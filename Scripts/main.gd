@@ -44,6 +44,7 @@ var waiting_for_key = false
 var next_event = false
 var character_dead
 var character_dead_index
+var fifth_player = false
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
@@ -53,8 +54,6 @@ func _ready() -> void:
 	session_setup()
 	run_session(sessions[session_index])
 	
-	
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if waiting_for_key:
@@ -65,7 +64,13 @@ func _process(delta: float) -> void:
 			characters[char_intro_index].show()
 			if not character_dead:
 				if char_intro_index < len(characters) - 1:
-					character_intro(char_intro_index + 1)	
+					character_intro(char_intro_index + 1)
+				elif event_index < len(sessions[session_index]) - 1:
+					event_index += 1
+					if sessions[session_index][event_index] is Array:
+						run_choice(sessions[session_index][event_index])
+					elif sessions[session_index][event_index] is String:
+						run_event(sessions[session_index][event_index])
 				else:
 					session_index += 1
 					run_session(sessions[session_index])
@@ -232,6 +237,10 @@ func run_event(event):
 		random_event_text = event
 		random_event = true
 		waiting_for_key = true
+	elif event == "Fifth Player":
+		player_generation(4)
+		character_generation(players[4])
+		character_intro(4)
 		
 func character_intro(index):
 	char_intro_index = index
@@ -241,16 +250,22 @@ func character_intro(index):
 func session_randomizer(session):
 	var random_event_chance
 	for i in range(4):
-		random_event_chance = randi_range(0, 9)
-		if random_event_chance <= 7:
-			session.append(["Combat", "RP"])
-		else:
+		random_event_chance = randi_range(0, 99)
+		if random_event_chance >= 96 and not fifth_player and session != sessions[-1]:
+			session.append("Fifth Player")
+			random_events.append(["Player 5 Increases"])
+			random_events.append(["Player 5 Decreases"])
+			fifth_player = true
+		elif random_event_chance >= 85:
 			var random_event_index = randi_range(0, len(random_events) -1)
 			session.append(random_events[random_event_index])
+		else:
+			session.append(["Combat", "RP"])
 
 func player_generation(index):
 	var player_index = randi_range(0, len(player_options) - 1)
 	var player = player_options[player_index].instantiate()
+	player_options.remove_at(player_index)
 	$".".add_child(player)
 	if index == 0:
 		player.position = $Markers/Player1_Position.position
@@ -262,6 +277,12 @@ func player_generation(index):
 	elif index == 3:
 		player.flip_h = true
 		player.position = $Markers/Player4_Position.position
+	elif index == 4:
+		players[0].position.y += 130
+		players[0].character.position.y -= 10
+		players[1].position.y -= 30
+		players[1].character.position.y -= 2
+		player.position = $Markers/Player5_Position.position
 	player.initialize()
 	players.append(player)
 	
@@ -279,7 +300,10 @@ func character_generation(player):
 	else:
 		character.flip_h = true
 		character.position.x -= 30
-	character.position.y += 10
+	if fifth_player and player == players[-1]:
+		character.position.y += 5
+	else:
+		character.position.y += 10
 	character.initialize()
 	character.hide()
 	
