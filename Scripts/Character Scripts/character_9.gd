@@ -11,5 +11,9 @@ func _process(delta: float) -> void:
 	pass
 
 func initialize():
+	power = level * health
+	$Power_Showcase.text = str(power)
 	if $".".flip_h == true:
 		$".".offset.x = $".".offset.x * -1
+		$Power_Showcase.position.x = $Power_Showcase.position.x * -1
+		$Power_Showcase.position.x -= 12

@@ -112,13 +112,13 @@ frame_progress = 0.264765
 offset = Vector2(0, -20)
 script = ExtResource("2_fs60v")
 
-[node name="Name_Showcase" type="Label" parent="."]
-offset_left = -55.0
-offset_top = -22.0
-offset_right = 145.0
-offset_bottom = 1.0
+[node name="Power_Showcase" type="Label" parent="."]
+anchors_preset = -1
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 34.0
+offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
-horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Area2D" type="Area2D" parent="."]

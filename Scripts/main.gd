@@ -253,8 +253,8 @@ func session_randomizer(session):
 		random_event_chance = randi_range(0, 99)
 		if random_event_chance >= 96 and not fifth_player and session != sessions[-1]:
 			session.append("Fifth Player")
-			random_events.append(["Player 5 Increases"])
-			random_events.append(["Player 5 Decreases"])
+			random_events.append("Player 5 Increases")
+			random_events.append("Player 5 Decreases")
 			fifth_player = true
 		elif random_event_chance >= 85:
 			var random_event_index = randi_range(0, len(random_events) -1)
