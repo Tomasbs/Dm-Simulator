@@ -45,6 +45,7 @@ var next_event = false
 var character_dead
 var character_dead_index
 var fifth_player = false
+var party_level = 1
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
@@ -83,6 +84,9 @@ func _process(delta: float) -> void:
 				players[int(random_event_text[7])-1].satisfaction += randi_range(20, 40)
 			elif random_event_text[9] == "D":
 				players[int(random_event_text[7])-1].satisfaction -= randi_range(20, 40)
+				if players[int(random_event_text[7])-1].satisfaction <= 0:
+					players[int(random_event_text[7])-1].satisfaction = 0
+					players[int(random_event_text[7])-1].quitting()
 				Input.action_release("Next_Text")
 			waiting_for_key = true
 			next_event = true
@@ -142,10 +146,10 @@ func player_setup():
 	player_generation(1)
 	player_generation(2)
 	player_generation(3)
-	character_generation(players[0])
-	character_generation(players[1])
-	character_generation(players[2])
-	character_generation(players[3])
+	character_generation(players[0], party_level)
+	character_generation(players[1], party_level)
+	character_generation(players[2], party_level)
+	character_generation(players[3], party_level)
 	
 func session_setup():
 	sessions.append([])
@@ -170,7 +174,7 @@ func run_session(session):
 	$Session_Tracker.text = "Session: " + str(session_index)
 	if character_dead:
 		players[character_dead_index].character.queue_free()
-		character_generation(players[character_dead_index])
+		character_generation(players[character_dead_index], party_level)
 		character_intro(character_dead_index)
 	else:
 		if session[event_index] is Array:
@@ -213,6 +217,13 @@ func run_scene(scene_type):
 		for i in range(len(players)):
 			if not players[i].character.dead and players[i].satisfaction > 0:
 				players[i].combat_scene()
+	elif scene_type == "Level Up":
+		party_level += 1
+		for i in range(len(players)):
+			if not players[i].character.dead and players[i].satisfaction > 0:
+				players[i].character.level += 1
+				players[i].character.update_power()
+				players[i].satisfaction += 10
 	buttons[0].hide()
 	buttons[1].hide()
 	buttons[2].hide()
@@ -239,7 +250,7 @@ func run_event(event):
 		waiting_for_key = true
 	elif event == "Fifth Player":
 		player_generation(4)
-		character_generation(players[4])
+		character_generation(players[4], party_level)
 		character_intro(4)
 		
 func character_intro(index):
@@ -260,7 +271,7 @@ func session_randomizer(session):
 			var random_event_index = randi_range(0, len(random_events) -1)
 			session.append(random_events[random_event_index])
 		else:
-			session.append(["Combat", "RP"])
+			session.append(["Combat", "RP", "Level Up"])
 
 func player_generation(index):
 	var player_index = randi_range(0, len(player_options) - 1)
@@ -286,11 +297,12 @@ func player_generation(index):
 	player.initialize()
 	players.append(player)
 	
-func character_generation(player):
+func character_generation(player, level):
 	var character_index = randi_range(0, len(character_options) - 1)
 	var character = character_options[character_index].instantiate()
 	player.add_child(character)
 	player.character = character
+	player.character.level = party_level
 	if not character_dead:
 		characters.append(character)
 	else:
