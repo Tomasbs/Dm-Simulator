@@ -6,72 +6,104 @@
 [node name="Table" type="Node2D"]
 script = ExtResource("1_fefnr")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="Text_Layer" type="CanvasLayer" parent="."]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
-offset_left = 438.0
+[node name="ChoiceText" type="Label" parent="Text_Layer"]
+visible = false
+offset_left = 447.0
+offset_top = 736.0
+offset_right = 1106.0
+offset_bottom = 781.0
+scale = Vector2(1.5, 1.5)
+text = "Testing
+"
+
+[node name="FullText" type="Label" parent="Text_Layer"]
+visible = false
+offset_left = 447.0
+offset_top = 741.0
+offset_right = 1004.0
+offset_bottom = 885.0
+scale = Vector2(2, 2)
+text = "Testing
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Text_Layer"]
+visible = false
+offset_left = 435.0
 offset_top = 833.0
-offset_right = 1440.0
+offset_right = 1444.0
 offset_bottom = 1027.0
 
-[node name="Option 1" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="Option 1" type="Button" parent="Text_Layer/HBoxContainer"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Testing"
 
-[node name="Option 2" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="Option 2" type="Button" parent="Text_Layer/HBoxContainer"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Option 3" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="Option 3" type="Button" parent="Text_Layer/HBoxContainer"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Option 4" type="Button" parent="CanvasLayer/HBoxContainer"]
-visible = false
+[node name="Option 4" type="Button" parent="Text_Layer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="ChoiceTextBackground" type="Sprite2D" parent="."]
+position = Vector2(938, 768.75)
+scale = Vector2(37, 4.79412)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(179.096, 293.129, 27.1126, 17.1481)
+metadata/_edit_lock_ = true
+
+[node name="FullTextBackground" type="Sprite2D" parent="."]
+position = Vector2(938, 878)
+scale = Vector2(36.8889, 22.1539)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="."]
 
 [node name="Player1_Position" type="Marker2D" parent="Markers"]
-position = Vector2(650, 500)
+position = Vector2(650, 466)
 
 [node name="Player2_Position" type="Marker2D" parent="Markers"]
-position = Vector2(650, 200)
+position = Vector2(650, 166)
 
 [node name="Player3_Position" type="Marker2D" parent="Markers"]
-position = Vector2(1200, 200)
+position = Vector2(1200, 166)
 
 [node name="Player4_Position" type="Marker2D" parent="Markers"]
-position = Vector2(1200, 500)
+position = Vector2(1200, 466)
 
 [node name="Player5_Position" type="Marker2D" parent="Markers"]
-position = Vector2(650, 400)
+position = Vector2(650, 348)
 
 [node name="Table" type="Sprite2D" parent="."]
-position = Vector2(924, 457.75)
-scale = Vector2(14.303, 20.0735)
+position = Vector2(924, 398.75)
+scale = Vector2(13, 18.244)
 texture = ExtResource("2_wovxj")
 region_enabled = true
 region_rect = Rect2(480.086, -0.0206442, 32.3658, 34.3969)
 
-[node name="Event_Tracker" type="Label" parent="."]
-offset_left = 1607.0
-offset_top = 284.0
-offset_right = 1919.0
-offset_bottom = 563.0
-
 [node name="Session_Tracker" type="Label" parent="."]
-offset_left = 1529.0
-offset_top = 11.0
-offset_right = 1922.0
-offset_bottom = 187.0
+offset_left = 809.0
+offset_top = 7.0
+offset_right = 891.0
+offset_bottom = 30.0
+scale = Vector2(3, 3)
+horizontal_alignment = 1
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 3" to="." method="_on_option_3_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Option 4" to="." method="_on_option_4_pressed"]
+[connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
+[connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
+[connection signal="pressed" from="Text_Layer/HBoxContainer/Option 3" to="." method="_on_option_3_pressed"]
+[connection signal="pressed" from="Text_Layer/HBoxContainer/Option 4" to="." method="_on_option_4_pressed"]

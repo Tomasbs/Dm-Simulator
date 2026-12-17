@@ -50,7 +50,7 @@ var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Incre
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	buttons = [$"CanvasLayer/HBoxContainer/Option 1", $"CanvasLayer/HBoxContainer/Option 2", $"CanvasLayer/HBoxContainer/Option 3", $"CanvasLayer/HBoxContainer/Option 4"]
+	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
 	player_setup()
 	session_setup()
 	run_session(sessions[session_index])
@@ -183,7 +183,12 @@ func run_session(session):
 			run_event(session[event_index])
 		
 func run_choice(choice):
-	$Event_Tracker.text = str(choice)
+	$FullTextBackground.hide()
+	$Text_Layer/FullText.hide()
+	$ChoiceTextBackground.show()
+	$Text_Layer/ChoiceText.show()
+	$Text_Layer/HBoxContainer.show()
+	$Text_Layer/ChoiceText.text = str(choice)
 	for i in range(0, len(choice)):
 		buttons[i].text = choice[i]
 		button_types[i] = choice[i]
@@ -224,6 +229,8 @@ func run_scene(scene_type):
 				players[i].character.level += 1
 				players[i].character.update_power()
 				players[i].satisfaction += 10
+				if players[i].satisfaction > 100:
+					players[i].satisfaction = 100
 	buttons[0].hide()
 	buttons[1].hide()
 	buttons[2].hide()
@@ -241,7 +248,12 @@ func run_scene(scene_type):
 		run_session(sessions[session_index])
 		
 func run_event(event):
-	$Event_Tracker.text = event
+	$ChoiceTextBackground.hide()
+	$Text_Layer/ChoiceText.hide()
+	$Text_Layer/HBoxContainer.hide()
+	$FullTextBackground.show()
+	$Text_Layer/FullText.show()
+	$Text_Layer/FullText.text = event
 	if event == "Character Introductions":
 		character_intro(0)
 	elif event.substr(0, 6) == "Player":
@@ -289,7 +301,7 @@ func player_generation(index):
 		player.flip_h = true
 		player.position = $Markers/Player4_Position.position
 	elif index == 4:
-		players[0].position.y += 130
+		players[0].position.y += 100
 		players[0].character.position.y -= 10
 		players[1].position.y -= 30
 		players[1].character.position.y -= 2
