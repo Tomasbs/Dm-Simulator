@@ -52,8 +52,9 @@ var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Incre
 func _ready() -> void:
 	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
 	player_setup()
-	session_setup()
-	run_session(sessions[session_index])
+	player_screen()
+	#session_setup()
+	#run_session(sessions[session_index])
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -143,13 +144,22 @@ func player_setup():
 	character_options.append(character10_scene)
 	
 	player_generation(0)
+	$".".move_child(players[0], 0)
 	player_generation(1)
+	$".".move_child(players[1], 0)
 	player_generation(2)
+	$".".move_child(players[2], 0)
 	player_generation(3)
+	$".".move_child(players[3], 0)
 	character_generation(players[0], party_level)
+	$".".move_child(characters[0], 0)
 	character_generation(players[1], party_level)
+	$".".move_child(characters[1], 0)
 	character_generation(players[2], party_level)
+	$".".move_child(characters[2], 0)
 	character_generation(players[3], party_level)
+	$".".move_child(characters[3], 0)
+	$".".move_child($Table, 0)
 	
 func session_setup():
 	sessions.append([])
@@ -183,9 +193,9 @@ func run_session(session):
 			run_event(session[event_index])
 		
 func run_choice(choice):
-	$FullTextBackground.hide()
+	$TextBackgrounds/FullTextBackground.hide()
 	$Text_Layer/FullText.hide()
-	$ChoiceTextBackground.show()
+	$TextBackgrounds/ChoiceTextBackground.show()
 	$Text_Layer/ChoiceText.show()
 	$Text_Layer/HBoxContainer.show()
 	$Text_Layer/ChoiceText.text = str(choice)
@@ -248,10 +258,10 @@ func run_scene(scene_type):
 		run_session(sessions[session_index])
 		
 func run_event(event):
-	$ChoiceTextBackground.hide()
+	$TextBackgrounds/ChoiceTextBackground.hide()
 	$Text_Layer/ChoiceText.hide()
 	$Text_Layer/HBoxContainer.hide()
-	$FullTextBackground.show()
+	$TextBackgrounds/FullTextBackground.show()
 	$Text_Layer/FullText.show()
 	$Text_Layer/FullText.text = event
 	if event == "Character Introductions":
@@ -307,6 +317,7 @@ func player_generation(index):
 		players[1].character.position.y -= 2
 		player.position = $Markers/Player5_Position.position
 	player.initialize()
+	print(player.portrait)
 	players.append(player)
 	
 func character_generation(player, level):
@@ -331,6 +342,19 @@ func character_generation(player, level):
 	character.initialize()
 	character.hide()
 	
+func player_screen():
+	$PlayersScreen.show()
+	#$PlayersScreen/Backgrounds.hide()
+	var player_stats = [$PlayersScreen/Texts/Player1Stats, $PlayersScreen/Texts/Player2Stats, $PlayersScreen/Texts/Player3Stats, $PlayersScreen/Texts/Player4Stats]
+	var portrait_positions = [$"PlayersScreen/Markers/Player 1", $"PlayersScreen/Markers/Player 2", $"PlayersScreen/Markers/Player 3", $"PlayersScreen/Markers/Player 4"]
+	print(player_stats[0])
+	for i in range(0, len(player_stats)):
+		player_stats[i].text = "Name: " + players[i].player_name + "\nInto RP: " + str(players[i].into_rp) + "\nCombat Lover: " + str(players[i].combat_lover)
+		players[i].portrait.show()
+		players[i].portrait.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+		players[i].portrait.global_position = portrait_positions[i].global_position
+		players[i].portrait.scale += Vector2(0.5, 0.5)
+		
 	
 	
 	

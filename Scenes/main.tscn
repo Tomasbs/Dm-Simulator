@@ -55,20 +55,24 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ChoiceTextBackground" type="Sprite2D" parent="."]
-position = Vector2(938, 768.75)
-scale = Vector2(37, 4.79412)
-texture = ExtResource("2_wovxj")
-region_enabled = true
-region_rect = Rect2(179.096, 293.129, 27.1126, 17.1481)
-metadata/_edit_lock_ = true
+[node name="TextBackgrounds" type="Node2D" parent="."]
 
-[node name="FullTextBackground" type="Sprite2D" parent="."]
+[node name="FullTextBackground" type="Sprite2D" parent="TextBackgrounds"]
+visible = false
 position = Vector2(938, 878)
 scale = Vector2(36.8889, 22.1539)
 texture = ExtResource("2_wovxj")
 region_enabled = true
 region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="ChoiceTextBackground" type="Sprite2D" parent="TextBackgrounds"]
+visible = false
+position = Vector2(938, 768.75)
+scale = Vector2(37, 4.79412)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(179.096, 293.129, 27.1126, 17.1481)
 metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="."]
@@ -102,6 +106,128 @@ offset_right = 891.0
 offset_bottom = 30.0
 scale = Vector2(3, 3)
 horizontal_alignment = 1
+
+[node name="PlayersScreen" type="Node2D" parent="."]
+
+[node name="Markers" type="Node2D" parent="PlayersScreen"]
+
+[node name="Player 1" type="Marker2D" parent="PlayersScreen/Markers"]
+position = Vector2(150, 250)
+
+[node name="Player 2" type="Marker2D" parent="PlayersScreen/Markers"]
+position = Vector2(150, 750)
+
+[node name="Player 3" type="Marker2D" parent="PlayersScreen/Markers"]
+position = Vector2(1100, 250)
+
+[node name="Player 4" type="Marker2D" parent="PlayersScreen/Markers"]
+position = Vector2(1100, 750)
+
+[node name="Backgrounds" type="Node2D" parent="PlayersScreen"]
+
+[node name="PlayerBackground1" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+position = Vector2(50, 50)
+scale = Vector2(31, 30)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="PlayerBackground2" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+position = Vector2(50, 550)
+scale = Vector2(31, 30)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="PlayerBackground3" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+position = Vector2(1000, 50)
+scale = Vector2(31, 30)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="PlayerBackground4" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+position = Vector2(1000, 550)
+scale = Vector2(31, 30)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="5PlayerBackground1" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+visible = false
+position = Vector2(50, 50)
+scale = Vector2(31, 22)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="5PlayerBackground2" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+visible = false
+position = Vector2(50, 750)
+scale = Vector2(31, 22)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="5PlayerBackground5" type="Sprite2D" parent="PlayersScreen/Backgrounds"]
+visible = false
+position = Vector2(50, 400)
+scale = Vector2(31, 22)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="Texts" type="Control" parent="PlayersScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1924.0
+offset_bottom = 1067.0
+
+[node name="Player1Stats" type="Label" parent="PlayersScreen/Texts"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 95.0
+offset_right = 602.0
+offset_bottom = 257.0
+scale = Vector2(2, 2)
+
+[node name="Player2Stats" type="Label" parent="PlayersScreen/Texts"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 595.0
+offset_right = 591.0
+offset_bottom = 757.0
+scale = Vector2(2, 2)
+
+[node name="Player3Stats" type="Label" parent="PlayersScreen/Texts"]
+layout_mode = 0
+offset_left = 1262.0
+offset_top = 95.0
+offset_right = 1528.0
+offset_bottom = 257.0
+scale = Vector2(2, 2)
+
+[node name="Player4Stats" type="Label" parent="PlayersScreen/Texts"]
+layout_mode = 0
+offset_left = 1202.0
+offset_top = 584.0
+offset_right = 1468.0
+offset_bottom = 746.0
+scale = Vector2(2, 2)
 
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]

@@ -101,5 +101,12 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(0, 7.41668)
 scale = Vector2(1, 1.74167)
 
+[node name="Portrait" type="Sprite2D" parent="."]
+visible = false
+z_as_relative = false
+texture = ExtResource("1_m68ox")
+region_enabled = true
+region_rect = Rect2(8.03312, 10.9627, 16.2433, 21.5512)
+
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

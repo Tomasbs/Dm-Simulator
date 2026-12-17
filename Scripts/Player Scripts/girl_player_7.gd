@@ -11,6 +11,7 @@ func _process(delta: float) -> void:
 	pass
 
 func initialize():
+	portrait = $Portrait
 	var name_index = randi_range(0, len(name_options) - 1)
 	var rp_counter = randi_range(1, 5)
 	var combat_counter = randi_range(1, 5)
