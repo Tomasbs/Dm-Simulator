@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dii5hfe6evs7c"]
+[gd_scene load_steps=14 format=3 uid="uid://dii5hfe6evs7c"]
 
 [ext_resource type="Texture2D" uid="uid://cijrbf17vf5d4" path="res://Sprites/Players/Girl Player 7.png" id="1_lwg2f"]
 [ext_resource type="Script" path="res://Scripts/Player Scripts/girl_player_7.gd" id="2_pt2w1"]
@@ -47,6 +47,12 @@ size = Vector2(20, 26.8333)
 bg_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dyhm"]
+bg_color = Color(0.345098, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svet6"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xlxd"]
 bg_color = Color(0.345098, 1, 0, 1)
 
 [node name="Girl_Player7" type="AnimatedSprite2D"]
@@ -109,6 +115,19 @@ z_as_relative = false
 texture = ExtResource("1_lwg2f")
 region_enabled = true
 region_rect = Rect2(2.92413, 10.0183, 14.9342, 23.446)
+
+[node name="PortraitBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -12.833
+offset_top = -19.0
+offset_right = 61.167
+offset_bottom = -6.0
+rotation = 4.71239
+scale = Vector2(0.3, 0.3)
+theme_override_styles/background = SubResource("StyleBoxFlat_svet6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4xlxd")
+value = 100.0
+show_percentage = false
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

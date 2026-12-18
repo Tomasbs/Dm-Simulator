@@ -46,19 +46,19 @@ var character_dead
 var character_dead_index
 var fifth_player = false
 var party_level = 1
+var player_screen_bool = false
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
 	player_setup()
-	player_screen()
-	#session_setup()
-	#run_session(sessions[session_index])
+	session_setup()
+	run_session(sessions[session_index])
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if waiting_for_key:
+	if waiting_for_key and not player_screen_bool:
 		if Input.is_action_just_pressed("Next_Text") and character_intros:
 			waiting_for_key = false
 			character_intros = false
@@ -104,6 +104,12 @@ func _process(delta: float) -> void:
 				event_index = 0
 				session_index += 1
 				run_session(sessions[session_index])
+	if Input.is_action_just_pressed("Player_Screen") and not player_screen_bool:
+		player_screen_bool = true
+		player_screen()
+	elif Input.is_action_just_pressed("Player_Screen") and player_screen_bool:
+		player_screen_bool = false
+		close_player_screen()
 
 func _on_option_1_pressed() -> void:
 	run_scene(button_types[0])
@@ -272,8 +278,11 @@ func run_event(event):
 		waiting_for_key = true
 	elif event == "Fifth Player":
 		player_generation(4)
+		$".".move_child(players[4], 0)
 		character_generation(players[4], party_level)
+		$".".move_child(characters[4], 0)
 		character_intro(4)
+		$".".move_child($Table, 0)
 		
 func character_intro(index):
 	char_intro_index = index
@@ -284,7 +293,7 @@ func session_randomizer(session):
 	var random_event_chance
 	for i in range(4):
 		random_event_chance = randi_range(0, 99)
-		if random_event_chance >= 96 and not fifth_player and session != sessions[-1]:
+		if random_event_chance >= 50 and not fifth_player and session != sessions[-1]:
 			session.append("Fifth Player")
 			random_events.append("Player 5 Increases")
 			random_events.append("Player 5 Decreases")
@@ -343,17 +352,56 @@ func character_generation(player, level):
 	character.hide()
 	
 func player_screen():
+	$Text_Layer.hide()
+	$TextBackgrounds.hide()
 	$PlayersScreen.show()
 	#$PlayersScreen/Backgrounds.hide()
 	var player_stats = [$PlayersScreen/Texts/Player1Stats, $PlayersScreen/Texts/Player2Stats, $PlayersScreen/Texts/Player3Stats, $PlayersScreen/Texts/Player4Stats]
 	var portrait_positions = [$"PlayersScreen/Markers/Player 1", $"PlayersScreen/Markers/Player 2", $"PlayersScreen/Markers/Player 3", $"PlayersScreen/Markers/Player 4"]
-	print(player_stats[0])
+	var portraits_backgrounds = [$PlayersScreen/Backgrounds/PlayerBackground1, $PlayersScreen/Backgrounds/PlayerBackground2, $PlayersScreen/Backgrounds/PlayerBackground3, $PlayersScreen/Backgrounds/PlayerBackground4]
+	var bar_positions = [Vector2(475,320), Vector2(475,320), Vector2(475,320), Vector2(475,320)]
+	if len(players) == 5:
+		player_stats[0].hide()
+		player_stats[1].hide()
+		portraits_backgrounds[0].hide()
+		portraits_backgrounds[1].hide()
+		player_stats[0] = $"PlayersScreen/Texts/5Player1Stats"
+		player_stats[1] = $"PlayersScreen/Texts/5Player2Stats"
+		player_stats.append($"PlayersScreen/Texts/5Player5Stats")
+		portrait_positions[0] = $"PlayersScreen/Markers/5Player 1"
+		portrait_positions[1] = $"PlayersScreen/Markers/5Player 2"
+		portrait_positions.append($"PlayersScreen/Markers/5Player 5")
+		portraits_backgrounds[0] = $"PlayersScreen/Backgrounds/5PlayerBackground1"
+		portraits_backgrounds[1] = $"PlayersScreen/Backgrounds/5PlayerBackground2"
+		portraits_backgrounds.append($"PlayersScreen/Backgrounds/5PlayerBackground5")
+		bar_positions[0] = Vector2(475,255)
+		bar_positions[1] = Vector2(475,255)
+		bar_positions.append(Vector2(475,255))
 	for i in range(0, len(player_stats)):
+		portraits_backgrounds[i].show()
+		player_stats[i].show()
 		player_stats[i].text = "Name: " + players[i].player_name + "\nInto RP: " + str(players[i].into_rp) + "\nCombat Lover: " + str(players[i].combat_lover)
 		players[i].portrait.show()
 		players[i].portrait.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
 		players[i].portrait.global_position = portrait_positions[i].global_position
-		players[i].portrait.scale += Vector2(0.5, 0.5)
+		players[i].portrait.scale = Vector2(1.5, 1.5)
+		players[i].portrait_bar.show()
+		players[i].portrait_bar.scale = Vector2(0.5, 0.5)
+		players[i].portrait_bar.global_position = player_stats[i].position + bar_positions[i]
+		players[i].portrait_bar.size.x = 104
+		players[i].portrait_bar.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+	if len(players) == 5:
+		players[0].portrait_bar.size.x = 80
+		players[1].portrait_bar.size.x = 80
+		players[4].portrait_bar.size.x = 80
+		
+func close_player_screen():
+	for i in range(0, len(players)):
+		players[i].portrait.hide()
+		players[i].portrait_bar.hide()
+	$PlayersScreen.hide()
+	$Text_Layer.show()
+	$TextBackgrounds.show()
 		
 	
 	

@@ -95,6 +95,19 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_u26gl")
 value = 100.0
 show_percentage = false
 
+[node name="PortraitBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -12.833
+offset_top = -19.0
+offset_right = 61.167
+offset_bottom = -6.0
+rotation = 4.71239
+scale = Vector2(0.3, 0.3)
+theme_override_styles/background = SubResource("StyleBoxFlat_m7yme")
+theme_override_styles/fill = SubResource("StyleBoxFlat_u26gl")
+value = 100.0
+show_percentage = false
+
 [node name="HUD_Background" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-27.0417, 3.167)

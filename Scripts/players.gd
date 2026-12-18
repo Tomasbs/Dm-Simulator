@@ -8,6 +8,7 @@ var combat_lover: int
 var character
 var quit = false
 var portrait
+var portrait_bar
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _process(delta: float) -> void:
 	
 func initialize():
 	portrait = $Portrait
+	portrait_bar = $PortraitBar
 	var name_index = randi_range(1, len(name_options) - 1)
 	var rp_counter = randi_range(-5 , 5)
 	var combat_counter = randi_range(-5, 5)
@@ -49,6 +51,7 @@ var satisfaction: float = 100:
 
 func _update_progress_bar():
 	$ProgressBar.value = (satisfaction/MAX_SATISFACTION) * 100
+	$PortraitBar.value = (satisfaction/MAX_SATISFACTION) * 100
 	
 func quitting():
 	quit = true
