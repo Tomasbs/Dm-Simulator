@@ -275,7 +275,69 @@ offset_right = 590.0
 offset_bottom = 550.0
 scale = Vector2(2, 2)
 
+[node name="CombatScreen" type="Node2D" parent="."]
+
+[node name="Backgrounds" type="Node2D" parent="CombatScreen"]
+
+[node name="CombatBackground" type="Sprite2D" parent="CombatScreen/Backgrounds"]
+visible = false
+position = Vector2(468, 54)
+scale = Vector2(50.8518, 52.3077)
+texture = ExtResource("2_wovxj")
+centered = false
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+metadata/_edit_lock_ = true
+
+[node name="Markers" type="Node2D" parent="CombatScreen"]
+visible = false
+
+[node name="Character1" type="Marker2D" parent="CombatScreen/Markers"]
+position = Vector2(585, 440)
+
+[node name="Character2" type="Marker2D" parent="CombatScreen/Markers"]
+position = Vector2(735, 565)
+
+[node name="Character3" type="Marker2D" parent="CombatScreen/Markers"]
+position = Vector2(885, 440)
+
+[node name="Character4" type="Marker2D" parent="CombatScreen/Markers"]
+position = Vector2(1035, 565)
+
+[node name="Character5" type="Marker2D" parent="CombatScreen/Markers"]
+position = Vector2(1185, 440)
+
+[node name="ButtonsLaye" type="CanvasLayer" parent="CombatScreen"]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CombatScreen/ButtonsLaye"]
+visible = false
+offset_left = 467.0
+offset_top = 804.0
+offset_right = 1865.0
+offset_bottom = 1027.0
+
+[node name="Enemies1" type="Button" parent="CombatScreen/ButtonsLaye/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Testing"
+
+[node name="Enemies2" type="Button" parent="CombatScreen/ButtonsLaye/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Enemies3" type="Button" parent="CombatScreen/ButtonsLaye/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Enemies4" type="Button" parent="CombatScreen/ButtonsLaye/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 3" to="." method="_on_option_3_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 4" to="." method="_on_option_4_pressed"]
+[connection signal="pressed" from="CombatScreen/ButtonsLaye/HBoxContainer/Enemies1" to="." method="_on_enemies_1_pressed"]

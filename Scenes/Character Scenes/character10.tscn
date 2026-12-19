@@ -113,7 +113,6 @@ offset = Vector2(0, -20)
 script = ExtResource("2_fs60v")
 
 [node name="Power_Showcase" type="Label" parent="."]
-anchors_preset = -1
 offset_left = 10.0
 offset_top = 8.0
 offset_right = 34.0

@@ -4,6 +4,8 @@ var MAX_HEALTH = 100
 var level = 1
 var power
 var dead = false
+var power_showcase
+var special
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +17,8 @@ func _process(delta: float) -> void:
 	pass
 	
 func initialize():
+	special = false
+	power_showcase = $Power_Showcase
 	power = level * health
 	$Power_Showcase.text = str(power)
 	if $".".flip_h == true:

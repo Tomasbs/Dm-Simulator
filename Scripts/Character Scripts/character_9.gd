@@ -11,6 +11,8 @@ func _process(delta: float) -> void:
 	pass
 
 func initialize():
+	special = true
+	power_showcase = $Power_Showcase
 	power = level * health
 	$Power_Showcase.text = str(power)
 	if $".".flip_h == true:

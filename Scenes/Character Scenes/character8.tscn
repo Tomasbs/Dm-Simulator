@@ -112,7 +112,6 @@ frame_progress = 0.923011
 script = ExtResource("2_jcp8c")
 
 [node name="Power_Showcase" type="Label" parent="."]
-anchors_preset = -1
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 30.0

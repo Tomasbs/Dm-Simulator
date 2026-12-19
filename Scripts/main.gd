@@ -34,6 +34,7 @@ var sessions: Array = []
 var event_options: Array = []
 var buttons: Array = []
 var button_types = ["", "", "", ""]
+var enemy_buttons = []
 var session_index = 0
 var event_index = 0
 var char_intro_index = 0
@@ -52,6 +53,7 @@ var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Incre
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
+	enemy_buttons = [$CombatScreen/ButtonsLaye/HBoxContainer/Enemies1, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies2, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies3, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies4]
 	player_setup()
 	session_setup()
 	run_session(sessions[session_index])
@@ -234,10 +236,19 @@ func run_scene(scene_type):
 		for i in range(len(players)):
 			if not players[i].character.dead and players[i].satisfaction > 0:
 				players[i].rp_scene()
+		scene_reset()
 	elif scene_type == "Combat":
-		for i in range(len(players)):
-			if not players[i].character.dead and players[i].satisfaction > 0:
-				players[i].combat_scene()
+		combat_screen()
+		$TextBackgrounds/ChoiceTextBackground.hide()
+		$Text_Layer/ChoiceText.hide()
+		buttons[0].hide()
+		buttons[1].hide()
+		buttons[2].hide()
+		buttons[3].hide()
+		button_types = ["", "", "", ""]
+		#for i in range(len(players)):
+		#	if not players[i].character.dead and players[i].satisfaction > 0:
+		#		players[i].combat_scene()
 	elif scene_type == "Level Up":
 		party_level += 1
 		for i in range(len(players)):
@@ -247,6 +258,9 @@ func run_scene(scene_type):
 				players[i].satisfaction += 10
 				if players[i].satisfaction > 100:
 					players[i].satisfaction = 100
+		scene_reset()
+					
+func scene_reset():
 	buttons[0].hide()
 	buttons[1].hide()
 	buttons[2].hide()
@@ -293,7 +307,7 @@ func session_randomizer(session):
 	var random_event_chance
 	for i in range(4):
 		random_event_chance = randi_range(0, 99)
-		if random_event_chance >= 50 and not fifth_player and session != sessions[-1]:
+		if random_event_chance >= 95 and not fifth_player and session != sessions[-1]:
 			session.append("Fifth Player")
 			random_events.append("Player 5 Increases")
 			random_events.append("Player 5 Decreases")
@@ -404,10 +418,71 @@ func close_player_screen():
 	$TextBackgrounds.show()
 		
 	
+func combat_screen():
+	var enemy_options = ["Test, Test2"]
+	$"CombatScreen/Backgrounds/CombatBackground".show()
+	$CombatScreen/ButtonsLaye/HBoxContainer.show()
+	var character_positions = [$CombatScreen/Markers/Character1, $CombatScreen/Markers/Character2, $CombatScreen/Markers/Character3, $CombatScreen/Markers/Character4]
+	if len(players) == 5:
+		character_positions.append($CombatScreen/Markers/Character5)
+	for i in range(0, len(players)):
+		players[i].character.global_position = character_positions[i].position
+		players[i].character.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+		players[i].character.scale = Vector2(1,1)
+		players[i].character.power_showcase.hide()
+		if players[i].character.flip_h == true:
+			players[i].character.flip_h = false
+		if (i == 2 or i == 3) and players[i].character.special:
+			players[i].character.offset.x = players[i].character.offset.x * -1
+	for i in range(0, len(enemy_options)):
+		enemy_buttons[i].text = enemy_options[i]
+		if len(enemy_options) == 1:
+			enemy_buttons[0].show()
+			enemy_buttons[1].hide()
+			enemy_buttons[2].hide()
+			enemy_buttons[3].hide()
+		elif len(enemy_options) == 2:
+			enemy_buttons[0].show()
+			enemy_buttons[1].show()
+			enemy_buttons[2].hide()
+			enemy_buttons[3].hide()
+		elif len(enemy_options) == 3:
+			enemy_buttons[0].show()
+			enemy_buttons[1].show()
+			enemy_buttons[2].show()
+			enemy_buttons[3].hide()
+		else:
+			enemy_buttons[0].show()
+			enemy_buttons[1].show()
+			enemy_buttons[2].show()
+			enemy_buttons[3].show()
 	
+func close_combat_screen():
+	$"CombatScreen/Backgrounds/CombatBackground".hide()
+	$CombatScreen/ButtonsLaye/HBoxContainer.hide()
+	$Table.z_index = RenderingServer.CANVAS_ITEM_Z_MIN
+	enemy_buttons[0].hide()
+	enemy_buttons[1].hide()
+	enemy_buttons[2].hide()
+	enemy_buttons[3].hide()
+	for i in range(0, len(players)):
+		if (i == 2 or i == 3) and players[i].character.special:
+			players[i].character.offset.x = players[i].character.offset.x * -1
+		players[i].character.power_showcase.show()
+		players[i].character.z_index = RenderingServer.CANVAS_ITEM_Z_MIN
+		players[i].character.scale = Vector2(0.5,0.5)
+		if players[i].position.x < 800:
+			players[i].character.global_position.x = players[i].position.x + 150
+		else:
+			players[i].character.flip_h = true
+			players[i].character.global_position.x = players[i].position.x - 150
+		if fifth_player and players[i] == players[-1]:
+			players[i].character.global_position.y = players[i].position.y + 5
+		else:
+			players[i].character.global_position.y = players[i].position.y + 30
+		if fifth_player and players[i] == players[0]:
+			players[i].character.global_position.y = players[i].position.y - 15
+	scene_reset()
 	
-	
-	
-			
-	
-		
+func _on_enemies_1_pressed() -> void:
+	close_combat_screen()

@@ -105,7 +105,6 @@ frame_progress = 0.146942
 script = ExtResource("2_hgeq0")
 
 [node name="Power_Showcase" type="Label" parent="."]
-anchors_preset = -1
 offset_left = 10.0
 offset_top = 8.0
 offset_right = 34.0
