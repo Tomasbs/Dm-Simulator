@@ -62,7 +62,7 @@ func quitting():
 		await get_tree().create_timer(0.01).timeout
 		
 	
-func combat_scene():
+func combat_scene(party_power, enemy_power):
 	if quit == false:
 		satisfaction += combat_lover * 10
 		if satisfaction > 100:
@@ -70,7 +70,7 @@ func combat_scene():
 		elif satisfaction <= 0:
 			satisfaction = 0
 			quitting()
-		character.combat_scene()
+		character.combat_scene(party_power, enemy_power)
 	
 func rp_scene():
 	if quit == false:

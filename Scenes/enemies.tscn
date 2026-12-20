@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://djvfbcxg6g264"]
+
+[ext_resource type="Script" path="res://Scripts/enemies.gd" id="1_lfmme"]
+
+[node name="Enemies" type="Node2D"]
+script = ExtResource("1_lfmme")

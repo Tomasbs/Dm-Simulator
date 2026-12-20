@@ -26,6 +26,13 @@ extends Node2D
 @export var character9_scene: PackedScene = preload("res://Scenes/Character Scenes/character9.tscn")
 @export var character10_scene: PackedScene = preload("res://Scenes/Character Scenes/character10.tscn")
 
+@export var kobold_scene : PackedScene = preload("res://Scenes/Enemies/kobold.tscn")
+
+var enemy1
+var enemy2
+var enemy3
+var enemy4
+
 var players : Array = []
 var characters: Array = []
 var player_options: Array = []
@@ -48,6 +55,9 @@ var character_dead_index
 var fifth_player = false
 var party_level = 1
 var player_screen_bool = false
+var party_power_level
+var end_combat = false
+var enemy_chosen
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
@@ -106,6 +116,14 @@ func _process(delta: float) -> void:
 				event_index = 0
 				session_index += 1
 				run_session(sessions[session_index])
+		elif Input.is_action_just_pressed("Next_Text") and end_combat:
+			waiting_for_key = false
+			end_combat = false
+			for i in range(len(players)):
+				if not players[i].character.dead and players[i].satisfaction > 0:
+					players[i].combat_scene(party_power_level, enemy_chosen.power)
+			enemy_chosen.hide()
+			scene_reset()
 	if Input.is_action_just_pressed("Player_Screen") and not player_screen_bool:
 		player_screen_bool = true
 		player_screen()
@@ -246,9 +264,6 @@ func run_scene(scene_type):
 		buttons[2].hide()
 		buttons[3].hide()
 		button_types = ["", "", "", ""]
-		#for i in range(len(players)):
-		#	if not players[i].character.dead and players[i].satisfaction > 0:
-		#		players[i].combat_scene()
 	elif scene_type == "Level Up":
 		party_level += 1
 		for i in range(len(players)):
@@ -340,7 +355,6 @@ func player_generation(index):
 		players[1].character.position.y -= 2
 		player.position = $Markers/Player5_Position.position
 	player.initialize()
-	print(player.portrait)
 	players.append(player)
 	
 func character_generation(player, level):
@@ -417,15 +431,18 @@ func close_player_screen():
 	$Text_Layer.show()
 	$TextBackgrounds.show()
 		
-	
 func combat_screen():
-	var enemy_options = ["Test, Test2"]
+	var enemy_options = ["Kobold", "Another Kobold"]
+	var enemy_options_scenes = [kobold_scene, kobold_scene]
 	$"CombatScreen/Backgrounds/CombatBackground".show()
 	$CombatScreen/ButtonsLaye/HBoxContainer.show()
+	$CombatScreen/Texts/PartyPowerLevel.show()
 	var character_positions = [$CombatScreen/Markers/Character1, $CombatScreen/Markers/Character2, $CombatScreen/Markers/Character3, $CombatScreen/Markers/Character4]
 	if len(players) == 5:
 		character_positions.append($CombatScreen/Markers/Character5)
+	party_power_level = 0
 	for i in range(0, len(players)):
+		party_power_level += players[i].character.power
 		players[i].character.global_position = character_positions[i].position
 		players[i].character.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
 		players[i].character.scale = Vector2(1,1)
@@ -436,30 +453,48 @@ func combat_screen():
 			players[i].character.offset.x = players[i].character.offset.x * -1
 	for i in range(0, len(enemy_options)):
 		enemy_buttons[i].text = enemy_options[i]
-		if len(enemy_options) == 1:
-			enemy_buttons[0].show()
-			enemy_buttons[1].hide()
-			enemy_buttons[2].hide()
-			enemy_buttons[3].hide()
-		elif len(enemy_options) == 2:
-			enemy_buttons[0].show()
-			enemy_buttons[1].show()
-			enemy_buttons[2].hide()
-			enemy_buttons[3].hide()
-		elif len(enemy_options) == 3:
-			enemy_buttons[0].show()
-			enemy_buttons[1].show()
-			enemy_buttons[2].show()
-			enemy_buttons[3].hide()
-		else:
-			enemy_buttons[0].show()
-			enemy_buttons[1].show()
-			enemy_buttons[2].show()
-			enemy_buttons[3].show()
+	enemy1 = enemy_options_scenes[0].instantiate()
+	enemy2 = enemy_options_scenes[1].instantiate()
+	#enemy3 = enemy_options_scenes[2].instantiate()
+	#enemy4 = enemy_options_scenes[3].instantiate()
+	$".".add_child(enemy1)
+	$".".add_child(enemy2)
+	$CombatScreen/Texts/PartyPowerLevel.text = str(party_power_level)
+	if len(enemy_options) == 1:
+		enemy1.hide()
+		enemy_buttons[0].show()
+		enemy_buttons[1].hide()
+		enemy_buttons[2].hide()
+		enemy_buttons[3].hide()
+	elif len(enemy_options) == 2:
+		enemy1.hide()
+		enemy2.hide()
+		enemy_buttons[0].show()
+		enemy_buttons[1].show()
+		enemy_buttons[2].hide()
+		enemy_buttons[3].hide()
+	elif len(enemy_options) == 3:
+		enemy1.hide()
+		enemy2.hide()
+		enemy3.hide()
+		enemy_buttons[0].show()
+		enemy_buttons[1].show()
+		enemy_buttons[2].show()
+		enemy_buttons[3].hide()
+	else:
+		enemy1.hide()
+		enemy2.hide()
+		enemy3.hide()
+		enemy4.hide()
+		enemy_buttons[0].show()
+		enemy_buttons[1].show()
+		enemy_buttons[2].show()
+		enemy_buttons[3].show()
 	
-func close_combat_screen():
+func close_combat_screen(enemy):
 	$"CombatScreen/Backgrounds/CombatBackground".hide()
 	$CombatScreen/ButtonsLaye/HBoxContainer.hide()
+	$CombatScreen/Texts/PartyPowerLevel.hide()
 	$Table.z_index = RenderingServer.CANVAS_ITEM_Z_MIN
 	enemy_buttons[0].hide()
 	enemy_buttons[1].hide()
@@ -482,7 +517,47 @@ func close_combat_screen():
 			players[i].character.global_position.y = players[i].position.y + 30
 		if fifth_player and players[i] == players[0]:
 			players[i].character.global_position.y = players[i].position.y - 15
-	scene_reset()
+	post_combat_scene(enemy)
+	
+func post_combat_scene(enemy):
+		enemy.show()
+		enemy.scale = Vector2(3, 3)
+		enemy.position = $Markers/Enemy_Position.position
+		enemy_chosen = enemy
+		$TextBackgrounds/FullTextBackground.show()
+		$Text_Layer/FullText.show()
+		$Text_Layer/FullText.text = "You chose to fight a " + enemy.enemy_name
+		waiting_for_key = true
+		end_combat = true
+
 	
 func _on_enemies_1_pressed() -> void:
-	close_combat_screen()
+	close_combat_screen(enemy1)
+
+
+func _on_enemies_1_mouse_entered() -> void:
+	enemy1.flip_h = true
+	enemy1.show()
+	enemy1.position = $CombatScreen/Markers/Enemy.position
+	enemy1.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+	$CombatScreen/Texts/EnemyPowerLevel.show()
+	$CombatScreen/Texts/EnemyPowerLevel.text = str(enemy1.power)
+
+
+func _on_enemies_1_mouse_exited() -> void:
+	enemy1.hide()
+	$CombatScreen/Texts/EnemyPowerLevel.hide()
+
+
+func _on_enemies_2_mouse_entered() -> void:
+	enemy2.flip_h = true
+	enemy2.show()
+	enemy2.position = $CombatScreen/Markers/Enemy.position
+	enemy2.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+	$CombatScreen/Texts/EnemyPowerLevel.show()
+	$CombatScreen/Texts/EnemyPowerLevel.text = str(enemy2.power)
+
+
+func _on_enemies_2_mouse_exited() -> void:
+	enemy2.hide()
+	$CombatScreen/Texts/EnemyPowerLevel.hide()

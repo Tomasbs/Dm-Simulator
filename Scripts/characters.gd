@@ -41,10 +41,10 @@ func update_power():
 		power = 0
 	$Power_Showcase.text = str(power)
 
-func combat_scene():
+func combat_scene(party_power, enemy_power):
 	var damage_taken = randi_range(10, 50)
 	if dead == false:
-		health -= damage_taken
+		health -= damage_taken + (enemy_power - party_power)/10
 		update_power()
 		if health < 0:
 			dead = true

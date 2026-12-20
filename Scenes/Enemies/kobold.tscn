@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://be4sjd5jasxs1"]
+
+[ext_resource type="Texture2D" uid="uid://dm0p1ohpcinux" path="res://Sprites/Enemies/Kobold Sprite Sheet.png" id="1_kx0p7"]
+[ext_resource type="Script" path="res://Scripts/Enemies/kobold.gd" id="2_kceg4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ytem"]
+atlas = ExtResource("1_kx0p7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2e3f"]
+atlas = ExtResource("1_kx0p7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_becse"]
+atlas = ExtResource("1_kx0p7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yhaw"]
+atlas = ExtResource("1_kx0p7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehyoo"]
+atlas = ExtResource("1_kx0p7")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6x5lf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ytem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2e3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_becse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yhaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehyoo")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[node name="Kobold" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_6x5lf")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.366826
+script = ExtResource("2_kceg4")
