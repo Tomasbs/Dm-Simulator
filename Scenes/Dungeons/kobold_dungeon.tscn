@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://og25hq415677"]
+
+[ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="1_h3275"]
+
+[node name="KoboldDungeon" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(9, 9)
+texture = ExtResource("1_h3275")
+region_enabled = true
+region_rect = Rect2(177.713, 291.079, 27.6263, 24.7486)

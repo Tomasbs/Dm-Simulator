@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bguup55s3gduw"]
+[gd_scene load_steps=4 format=3 uid="uid://bguup55s3gduw"]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_fefnr"]
 [ext_resource type="Texture2D" uid="uid://ciahfxapyr3ee" path="res://Sprites/Medieval House Interior Tileset.png" id="2_wovxj"]
+[ext_resource type="Texture2D" uid="uid://x8lxycjkwldq" path="res://Sprites/Base Building Tileset (1).png" id="3_xlqdc"]
 
 [node name="Table" type="Node2D"]
 script = ExtResource("1_fefnr")
@@ -76,6 +77,7 @@ region_rect = Rect2(179.096, 293.129, 27.1126, 17.1481)
 metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="."]
+visible = false
 
 [node name="Player1_Position" type="Marker2D" parent="Markers"]
 position = Vector2(650, 466)
@@ -365,6 +367,56 @@ offset_top = 81.0
 offset_right = 1649.0
 offset_bottom = 113.0
 scale = Vector2(3, 3)
+
+[node name="DungeonScreen" type="Node2D" parent="."]
+
+[node name="Texts" type="Control" parent="DungeonScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DungeonName" type="Label" parent="DungeonScreen/Texts"]
+visible = false
+layout_mode = 0
+offset_left = 777.0
+offset_top = -9.0
+offset_right = 844.0
+offset_bottom = 17.0
+scale = Vector2(4, 4)
+
+[node name="Backgrounds" type="Node2D" parent="DungeonScreen"]
+
+[node name="GridBackground" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
+visible = false
+position = Vector2(1170, 566.5)
+scale = Vector2(47.7778, 71.4616)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
+
+[node name="Grid" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
+visible = false
+position = Vector2(1170, 566.312)
+scale = Vector2(14.8864, 11.0407)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(771.982, 2.99328, 88.0172, 89.0124)
+
+[node name="Markers" type="Node2D" parent="DungeonScreen"]
+visible = false
+
+[node name="Tile1" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(200, 150)
+
+[node name="Tile2" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(200, 400)
+
+[node name="Tile3" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(200, 650)
+
+[node name="Tile4" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(200, 900)
 
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]

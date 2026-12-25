@@ -28,6 +28,8 @@ extends Node2D
 
 @export var kobold_scene : PackedScene = preload("res://Scenes/Enemies/kobold.tscn")
 
+@export var kobold_dungeon : PackedScene = preload("res://Scenes/Dungeons/kobold_dungeon.tscn")
+
 var enemy1
 var enemy2
 var enemy3
@@ -55,15 +57,18 @@ var character_dead_index
 var fifth_player = false
 var party_level = 1
 var player_screen_bool = false
+var player_screen_opened = false
 var party_power_level
 var end_combat = false
 var enemy_chosen
+var tile_markers
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
 	enemy_buttons = [$CombatScreen/ButtonsLaye/HBoxContainer/Enemies1, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies2, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies3, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies4]
+	tile_markers = [$DungeonScreen/Markers/Tile1, $DungeonScreen/Markers/Tile2, $DungeonScreen/Markers/Tile3, $DungeonScreen/Markers/Tile4]
 	player_setup()
 	session_setup()
 	run_session(sessions[session_index])
@@ -127,7 +132,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Player_Screen") and not player_screen_bool:
 		player_screen_bool = true
 		player_screen()
-	elif Input.is_action_just_pressed("Player_Screen") and player_screen_bool:
+	elif Input.is_action_just_pressed("Player_Screen") and player_screen_bool and player_screen_opened:
 		player_screen_bool = false
 		close_player_screen()
 
@@ -195,11 +200,11 @@ func session_setup():
 	sessions.append([])
 	sessions.append([])
 	sessions[0].append("Character Introductions")
-	session_randomizer(sessions[1])
-	session_randomizer(sessions[2])
-	session_randomizer(sessions[3])
-	session_randomizer(sessions[4])
-	session_randomizer(sessions[5])
+	session_randomizer(sessions[1], 1)
+	session_randomizer(sessions[2], 2)
+	session_randomizer(sessions[3], 3)
+	session_randomizer(sessions[4], 4)
+	session_randomizer(sessions[5], 5)
 	
 func run_session(session):
 	character_dead = false
@@ -296,42 +301,48 @@ func run_event(event):
 	$TextBackgrounds/ChoiceTextBackground.hide()
 	$Text_Layer/ChoiceText.hide()
 	$Text_Layer/HBoxContainer.hide()
-	$TextBackgrounds/FullTextBackground.show()
-	$Text_Layer/FullText.show()
-	$Text_Layer/FullText.text = event
-	if event == "Character Introductions":
-		character_intro(0)
-	elif event.substr(0, 6) == "Player":
-		random_event_text = event
-		random_event = true
-		waiting_for_key = true
-	elif event == "Fifth Player":
-		player_generation(4)
-		$".".move_child(players[4], 0)
-		character_generation(players[4], party_level)
-		$".".move_child(characters[4], 0)
-		character_intro(4)
-		$".".move_child($Table, 0)
+	if event == "Dungeon":
+		dungeon_setup()
+	else:
+		$TextBackgrounds/FullTextBackground.show()
+		$Text_Layer/FullText.show()
+		$Text_Layer/FullText.text = event
+		if event == "Character Introductions":
+			character_intro(0)
+		elif event.substr(0, 6) == "Player":
+			random_event_text = event
+			random_event = true
+			waiting_for_key = true
+		elif event == "Fifth Player":
+			player_generation(4)
+			$".".move_child(players[4], 0)
+			character_generation(players[4], party_level)
+			$".".move_child(characters[4], 0)
+			character_intro(4)
+			$".".move_child($Table, 0)
 		
 func character_intro(index):
 	char_intro_index = index
 	character_intros = true
 	waiting_for_key = true
 	
-func session_randomizer(session):
-	var random_event_chance
-	for i in range(4):
-		random_event_chance = randi_range(0, 99)
-		if random_event_chance >= 95 and not fifth_player and session != sessions[-1]:
-			session.append("Fifth Player")
-			random_events.append("Player 5 Increases")
-			random_events.append("Player 5 Decreases")
-			fifth_player = true
-		elif random_event_chance >= 85:
-			var random_event_index = randi_range(0, len(random_events) -1)
-			session.append(random_events[random_event_index])
-		else:
-			session.append(["Combat", "RP", "Level Up"])
+func session_randomizer(session, number):
+	if number == 5:
+		session.append("Dungeon")
+	else:
+		var random_event_chance
+		for i in range(4):
+			random_event_chance = randi_range(0, 99)
+			if random_event_chance >= 95 and not fifth_player and session != sessions[-1]:
+				session.append("Fifth Player")
+				random_events.append("Player 5 Increases")
+				random_events.append("Player 5 Decreases")
+				fifth_player = true
+			elif random_event_chance >= 85:
+				var random_event_index = randi_range(0, len(random_events) -1)
+				session.append(random_events[random_event_index])
+			else:
+				session.append(["Combat", "RP", "Level Up"])
 
 func player_generation(index):
 	var player_index = randi_range(0, len(player_options) - 1)
@@ -380,6 +391,7 @@ func character_generation(player, level):
 	character.hide()
 	
 func player_screen():
+	player_screen_opened = true
 	$Text_Layer.hide()
 	$TextBackgrounds.hide()
 	$PlayersScreen.show()
@@ -424,6 +436,7 @@ func player_screen():
 		players[4].portrait_bar.size.x = 80
 		
 func close_player_screen():
+	player_screen_opened = false
 	for i in range(0, len(players)):
 		players[i].portrait.hide()
 		players[i].portrait_bar.hide()
@@ -432,6 +445,9 @@ func close_player_screen():
 	$TextBackgrounds.show()
 		
 func combat_screen():
+	$TextBackgrounds/ChoiceTextBackground.hide()
+	$Text_Layer/HBoxContainer.hide()
+	player_screen_bool = true
 	var enemy_options = ["Kobold", "Another Kobold"]
 	var enemy_options_scenes = [kobold_scene, kobold_scene]
 	$"CombatScreen/Backgrounds/CombatBackground".show()
@@ -517,6 +533,7 @@ func close_combat_screen(enemy):
 			players[i].character.global_position.y = players[i].position.y + 30
 		if fifth_player and players[i] == players[0]:
 			players[i].character.global_position.y = players[i].position.y - 15
+	player_screen_bool = false
 	post_combat_scene(enemy)
 	
 func post_combat_scene(enemy):
@@ -530,10 +547,26 @@ func post_combat_scene(enemy):
 		waiting_for_key = true
 		end_combat = true
 
-	
+func dungeon_setup():
+	player_screen_bool = true
+	var tiles = []
+	$TextBackgrounds/FullTextBackground.hide()
+	$Text_Layer/FullText.hide()
+	$Session_Tracker.hide()
+	$DungeonScreen/Texts/DungeonName.show()
+	$DungeonScreen/Backgrounds/GridBackground.show()
+	$DungeonScreen/Backgrounds/Grid.show()
+	$DungeonScreen/Texts/DungeonName.text = "Kobold Lair"
+	for i in range(len(players)):
+		players[i].hide()
+	for i in range(len(tile_markers)):
+		var tile = kobold_dungeon.instantiate()
+		$".".add_child(tile)
+		tiles.append(tile)
+		tile.position = tile_markers[i].position
+
 func _on_enemies_1_pressed() -> void:
 	close_combat_screen(enemy1)
-
 
 func _on_enemies_1_mouse_entered() -> void:
 	enemy1.flip_h = true
@@ -542,7 +575,6 @@ func _on_enemies_1_mouse_entered() -> void:
 	enemy1.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
 	$CombatScreen/Texts/EnemyPowerLevel.show()
 	$CombatScreen/Texts/EnemyPowerLevel.text = str(enemy1.power)
-
 
 func _on_enemies_1_mouse_exited() -> void:
 	enemy1.hide()
