@@ -387,14 +387,6 @@ scale = Vector2(4, 4)
 
 [node name="Backgrounds" type="Node2D" parent="DungeonScreen"]
 
-[node name="GridBackground" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
-visible = false
-position = Vector2(1170, 566.5)
-scale = Vector2(47.7778, 71.4616)
-texture = ExtResource("2_wovxj")
-region_enabled = true
-region_rect = Rect2(178.424, 241.941, 27.4281, 13.7587)
-
 [node name="Grid" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
 visible = false
 position = Vector2(1170, 566.312)
@@ -402,6 +394,14 @@ scale = Vector2(14.8864, 11.0407)
 texture = ExtResource("3_xlqdc")
 region_enabled = true
 region_rect = Rect2(771.982, 2.99328, 88.0172, 89.0124)
+
+[node name="Placer" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
+visible = false
+position = Vector2(726, 228)
+scale = Vector2(17.5327, 15.3185)
+texture = ExtResource("2_wovxj")
+region_enabled = true
+region_rect = Rect2(423.898, 101.982, 17.1671, 16.0326)
 
 [node name="Markers" type="Node2D" parent="DungeonScreen"]
 visible = false
@@ -417,6 +417,33 @@ position = Vector2(200, 650)
 
 [node name="Tile4" type="Marker2D" parent="DungeonScreen/Markers"]
 position = Vector2(200, 900)
+
+[node name="Placement1" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(710, 229)
+
+[node name="Placement2" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1178, 214)
+
+[node name="Placement3" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1619, 217)
+
+[node name="Placement4" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(713, 576)
+
+[node name="Placement5" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1166, 570)
+
+[node name="Placement6" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1631, 564)
+
+[node name="Placement7" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(707, 902)
+
+[node name="Placement8" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1151, 911)
+
+[node name="Placement9" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1625, 920)
 
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
