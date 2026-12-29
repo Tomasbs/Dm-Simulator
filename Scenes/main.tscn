@@ -98,7 +98,7 @@ position = Vector2(650, 348)
 position = Vector2(917, 348)
 
 [node name="Table" type="Sprite2D" parent="."]
-position = Vector2(924, 398.75)
+position = Vector2(924, 405.75)
 scale = Vector2(13, 18.244)
 texture = ExtResource("2_wovxj")
 region_enabled = true
@@ -213,8 +213,10 @@ metadata/_edit_lock_ = true
 [node name="Texts" type="Control" parent="PlayersScreen"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1924.0
-offset_bottom = 1067.0
+offset_left = 2.0
+offset_top = 9.0
+offset_right = 1926.0
+offset_bottom = 1076.0
 
 [node name="Player1Stats" type="Label" parent="PlayersScreen/Texts"]
 visible = false
@@ -377,27 +379,124 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="DungeonName" type="Label" parent="DungeonScreen/Texts"]
-visible = false
 layout_mode = 0
 offset_left = 777.0
-offset_top = -9.0
+offset_top = 4.0
 offset_right = 844.0
-offset_bottom = 17.0
+offset_bottom = 30.0
 scale = Vector2(4, 4)
 
 [node name="Backgrounds" type="Node2D" parent="DungeonScreen"]
 
-[node name="Grid" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
+[node name="Grid" type="Node2D" parent="DungeonScreen/Backgrounds"]
 visible = false
-position = Vector2(1170, 566.312)
-scale = Vector2(14.8864, 11.0407)
+position = Vector2(-37, 0)
+
+[node name="Grid1" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(718, 252)
+scale = Vector2(10, 10)
 texture = ExtResource("3_xlqdc")
 region_enabled = true
-region_rect = Rect2(771.982, 2.99328, 88.0172, 89.0124)
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid2" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1038, 252)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid3" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(1358, 252)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid4" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1678, 252)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid5" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(1038, 572)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid6" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(718, 572)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid7" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(1678, 572)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid8" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1358, 572)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid9" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(718, 892)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid10" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1038, 892)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid11" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+position = Vector2(1358, 892)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
+
+[node name="Grid12" type="Sprite2D" parent="DungeonScreen/Backgrounds/Grid"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1678, 892)
+scale = Vector2(10, 10)
+texture = ExtResource("3_xlqdc")
+region_enabled = true
+region_rect = Rect2(799.997, 32.0145, 32.0072, 31.9893)
+metadata/_edit_lock_ = true
 
 [node name="Placer" type="Sprite2D" parent="DungeonScreen/Backgrounds"]
 visible = false
-position = Vector2(726, 228)
+position = Vector2(666, 196)
 scale = Vector2(17.5327, 15.3185)
 texture = ExtResource("2_wovxj")
 region_enabled = true
@@ -419,31 +518,40 @@ position = Vector2(200, 650)
 position = Vector2(200, 900)
 
 [node name="Placement1" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(710, 229)
+position = Vector2(681, 252)
 
 [node name="Placement2" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1178, 214)
+position = Vector2(1001, 252)
 
 [node name="Placement3" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1619, 217)
+position = Vector2(1321, 252)
 
 [node name="Placement4" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(713, 576)
+position = Vector2(1641, 252)
 
 [node name="Placement5" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1166, 570)
+position = Vector2(681, 572)
 
 [node name="Placement6" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1631, 564)
+position = Vector2(1001, 572)
 
 [node name="Placement7" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(707, 902)
+position = Vector2(1321, 572)
 
 [node name="Placement8" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1151, 911)
+position = Vector2(1641, 572)
 
 [node name="Placement9" type="Marker2D" parent="DungeonScreen/Markers"]
-position = Vector2(1625, 920)
+position = Vector2(681, 892)
+
+[node name="Placement10" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1001, 892)
+
+[node name="Placement11" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1321, 892)
+
+[node name="Placement12" type="Marker2D" parent="DungeonScreen/Markers"]
+position = Vector2(1641, 892)
 
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]

@@ -70,6 +70,7 @@ var grid_placement = false
 var grid_placement_x = 0
 var grid_placement_y = 0
 var dungeon_grid
+var grids_placed = 0
 var random_events = ["Player 1 Increases", "Player 2 Increases", "Player 3 Increases", "Player 4 Increases", "Player 1 Decreases", "Player 2 Decreases", "Player 3 Decreases", "Player 4 Decreases"]
 
 # Called when the node enters the scene tree for the first time.
@@ -77,7 +78,7 @@ func _ready() -> void:
 	buttons = [$"Text_Layer/HBoxContainer/Option 1", $"Text_Layer/HBoxContainer/Option 2", $"Text_Layer/HBoxContainer/Option 3", $"Text_Layer/HBoxContainer/Option 4"]
 	enemy_buttons = [$CombatScreen/ButtonsLaye/HBoxContainer/Enemies1, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies2, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies3, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies4]
 	tile_markers = [$DungeonScreen/Markers/Tile1, $DungeonScreen/Markers/Tile2, $DungeonScreen/Markers/Tile3, $DungeonScreen/Markers/Tile4]
-	placements = [[$DungeonScreen/Markers/Placement1, $DungeonScreen/Markers/Placement4, $DungeonScreen/Markers/Placement7], [$DungeonScreen/Markers/Placement2, $DungeonScreen/Markers/Placement5, $DungeonScreen/Markers/Placement8], [$DungeonScreen/Markers/Placement3, $DungeonScreen/Markers/Placement6, $DungeonScreen/Markers/Placement9]]
+	placements = [[$DungeonScreen/Markers/Placement1, $DungeonScreen/Markers/Placement5, $DungeonScreen/Markers/Placement9], [$DungeonScreen/Markers/Placement2, $DungeonScreen/Markers/Placement6, $DungeonScreen/Markers/Placement10], [$DungeonScreen/Markers/Placement3, $DungeonScreen/Markers/Placement7, $DungeonScreen/Markers/Placement11], [$DungeonScreen/Markers/Placement4, $DungeonScreen/Markers/Placement8, $DungeonScreen/Markers/Placement12]]
 	player_setup()
 	session_setup()
 	run_session(sessions[session_index])
@@ -164,38 +165,80 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_pressed("Choose_Down") and grid_placement:
 			waiting_for_key = false
 			grid_placement_y += 1
-			if grid_placement_y == 3:
-				grid_placement_y = 0
+			if grid_placement_y >= 3:
+					grid_placement_y = 0
+			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+				if grid_placement_y >= 3:
+					grid_placement_y = 0
+				grid_placement_y += 1
+				if grid_placement_y >= 3:
+					grid_placement_y = 0
 			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
 			waiting_for_key = true
 		elif Input.is_action_just_pressed("Choose_Up") and grid_placement:
 			waiting_for_key = false
 			grid_placement_y -= 1
-			if grid_placement_y == -1:
-				grid_placement_y = 2
+			if grid_placement_y <= -1:
+					grid_placement_y = 2
+			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+				if grid_placement_y <= -1:
+					grid_placement_y = 2
+				grid_placement_y -= 1
+				if grid_placement_y <= -1:
+					grid_placement_y = 2
 			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
 			waiting_for_key = true
 		elif Input.is_action_just_pressed("Choose_Right") and grid_placement:
 			waiting_for_key = false
 			grid_placement_x += 1
-			if grid_placement_x == 3:
-				grid_placement_x = 0
+			if grid_placement_x >= 4:
+					grid_placement_x = 0
+			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+				if grid_placement_x >= 4:
+					grid_placement_x = 0
+				grid_placement_x += 1
+				if grid_placement_x >= 4:
+					grid_placement_x = 0
 			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
 			waiting_for_key = true
 		elif Input.is_action_just_pressed("Choose_Left") and grid_placement:
 			waiting_for_key = false
 			grid_placement_x -= 1
-			if grid_placement_x == -1:
-				grid_placement_x = 2
+			if grid_placement_x <= -1:
+					grid_placement_x = 2
+			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+				if grid_placement_x <= -1:
+					grid_placement_x = 2
+				grid_placement_x -= 1
+				if grid_placement_x <= -1:
+					grid_placement_x = 2
 			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
 			waiting_for_key = true
 		elif Input.is_action_just_pressed("Next_Text") and grid_placement:
 			waiting_for_key = false
-			$DungeonScreen/Backgrounds/Placer.hide()
-			dungeon_grid[grid_placement_x][grid_placement_y] = tiles[tile_index]
-			tiles[tile_index].position = placements[grid_placement_x][grid_placement_y].position
-			tiles[tile_index].hover.hide()
-			
+			if dungeon_grid[grid_placement_x][grid_placement_y] is String:
+				grids_placed += 1
+				$DungeonScreen/Backgrounds/Placer.hide()
+				dungeon_grid[grid_placement_x][grid_placement_y] = tiles[tile_index]
+				dungeon_grid[grid_placement_x][grid_placement_y].position = placements[grid_placement_x][grid_placement_y].position
+				dungeon_grid[grid_placement_x][grid_placement_y].scale = Vector2(1.29, 1.44)
+				tiles[tile_index].hover.hide()
+				for i in range(len(tiles)):
+					if tiles[i] != dungeon_grid[grid_placement_x][grid_placement_y]:
+						tiles[i].queue_free()
+				grid_placement_x = 0
+				grid_placement_y = 0
+				if grids_placed < 5:
+					while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+						grid_placement_x += 1
+						if dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+							grid_placement_x += 1
+							if dungeon_grid[grid_placement_x][grid_placement_y] is not String:
+								grid_placement_x = 0
+								grid_placement_y += 1
+					generate_tiles()
+			else:
+				waiting_for_key = true
 	if Input.is_action_just_pressed("Player_Screen") and player_screen_bool and not player_screen_opened:
 		player_screen_opened = true
 		player_screen()
@@ -616,7 +659,7 @@ func post_combat_scene(enemy):
 		end_combat = true
 
 func dungeon_setup():
-	dungeon_grid = [["", "", ""], ["", "", ""], ["", "", ""]]
+	dungeon_grid = [["", "", ""], ["", "", ""], ["", "", ""], ["", "", ""]]
 	player_screen_bool = false
 	$TextBackgrounds/FullTextBackground.hide()
 	$Text_Layer/FullText.hide()
@@ -626,6 +669,10 @@ func dungeon_setup():
 	$DungeonScreen/Texts/DungeonName.text = "Kobold Lair"
 	for i in range(len(players)):
 		players[i].hide()
+	generate_tiles()
+	
+func generate_tiles():
+	tiles = []
 	for i in range(len(tile_markers)):
 		var tile = kobold_dungeon.instantiate()
 		$".".add_child(tile)
@@ -637,15 +684,8 @@ func dungeon_setup():
 	tiles[2].hover.hide()
 	tiles[3].hover.hide()
 	tile_index = 0
-	
-	
-	
-	
-	
 	tile_choosing = true
 	waiting_for_key = true
-	print(tile_choosing)
-	print(waiting_for_key)
 
 func _on_enemies_1_pressed() -> void:
 	close_combat_screen(enemy1)
