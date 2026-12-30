@@ -67,6 +67,7 @@ var tile_choosing = false
 var tile_index
 var placements
 var grid_placement = false
+var inicial_placement = false
 var grid_placement_x = 0
 var grid_placement_y = 0
 var dungeon_grid
@@ -160,85 +161,109 @@ func _process(delta: float) -> void:
 			tile_choosing = false
 			$DungeonScreen/Backgrounds/Placer.show()
 			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
-			grid_placement = true
+			if grids_placed == 0:
+				inicial_placement = true
+			else:
+				grid_placement = true
 			waiting_for_key = true
-		elif Input.is_action_just_pressed("Choose_Down") and grid_placement:
-			waiting_for_key = false
-			grid_placement_y += 1
-			if grid_placement_y >= 3:
-					grid_placement_y = 0
-			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-				if grid_placement_y >= 3:
-					grid_placement_y = 0
+		elif inicial_placement:
+			if Input.is_action_just_pressed("Choose_Down"):
+				waiting_for_key = false
 				grid_placement_y += 1
 				if grid_placement_y >= 3:
-					grid_placement_y = 0
-			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
-			waiting_for_key = true
-		elif Input.is_action_just_pressed("Choose_Up") and grid_placement:
-			waiting_for_key = false
-			grid_placement_y -= 1
-			if grid_placement_y <= -1:
-					grid_placement_y = 2
-			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-				if grid_placement_y <= -1:
-					grid_placement_y = 2
+						grid_placement_y = 2
+				$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Up"):
+				waiting_for_key = false
 				grid_placement_y -= 1
 				if grid_placement_y <= -1:
-					grid_placement_y = 2
-			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
-			waiting_for_key = true
-		elif Input.is_action_just_pressed("Choose_Right") and grid_placement:
-			waiting_for_key = false
-			grid_placement_x += 1
-			if grid_placement_x >= 4:
-					grid_placement_x = 0
-			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-				if grid_placement_x >= 4:
-					grid_placement_x = 0
+						grid_placement_y = 0
+				$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Right"):
+				waiting_for_key = false
 				grid_placement_x += 1
 				if grid_placement_x >= 4:
-					grid_placement_x = 0
-			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
-			waiting_for_key = true
-		elif Input.is_action_just_pressed("Choose_Left") and grid_placement:
-			waiting_for_key = false
-			grid_placement_x -= 1
-			if grid_placement_x <= -1:
-					grid_placement_x = 2
-			while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-				if grid_placement_x <= -1:
-					grid_placement_x = 2
+						grid_placement_x = 3
+				$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Left"):
+				waiting_for_key = false
 				grid_placement_x -= 1
 				if grid_placement_x <= -1:
-					grid_placement_x = 2
-			$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
-			waiting_for_key = true
-		elif Input.is_action_just_pressed("Next_Text") and grid_placement:
-			waiting_for_key = false
-			if dungeon_grid[grid_placement_x][grid_placement_y] is String:
-				grids_placed += 1
-				$DungeonScreen/Backgrounds/Placer.hide()
-				dungeon_grid[grid_placement_x][grid_placement_y] = tiles[tile_index]
-				dungeon_grid[grid_placement_x][grid_placement_y].position = placements[grid_placement_x][grid_placement_y].position
-				dungeon_grid[grid_placement_x][grid_placement_y].scale = Vector2(1.29, 1.44)
-				tiles[tile_index].hover.hide()
-				for i in range(len(tiles)):
-					if tiles[i] != dungeon_grid[grid_placement_x][grid_placement_y]:
-						tiles[i].queue_free()
-				grid_placement_x = 0
-				grid_placement_y = 0
-				if grids_placed < 5:
-					while dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-						grid_placement_x += 1
-						if dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-							grid_placement_x += 1
-							if dungeon_grid[grid_placement_x][grid_placement_y] is not String:
-								grid_placement_x = 0
-								grid_placement_y += 1
-					generate_tiles()
-			else:
+						grid_placement_x = 0
+				$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
 				waiting_for_key = true
+			elif Input.is_action_just_pressed("Next_Text"):
+				waiting_for_key = false
+				if dungeon_grid[grid_placement_x][grid_placement_y] is String:
+					grids_placed += 1
+					$DungeonScreen/Backgrounds/Placer.hide()
+					dungeon_grid[grid_placement_x][grid_placement_y] = tiles[tile_index]
+					dungeon_grid[grid_placement_x][grid_placement_y].position = placements[grid_placement_x][grid_placement_y].position
+					dungeon_grid[grid_placement_x][grid_placement_y].scale = Vector2(1.29, 1.44)
+					tiles[tile_index].hover.hide()
+					for i in range(len(tiles)):
+						if tiles[i] != dungeon_grid[grid_placement_x][grid_placement_y]:
+							tiles[i].queue_free()
+					$DungeonScreen/Backgrounds/Placer.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+					dungeon_grid[grid_placement_x][grid_placement_y].beginning = true
+					inicial_placement = false
+					grid_placement = true
+					generate_tiles()
+				else:
+					waiting_for_key = true
+		elif grid_placement:
+			if Input.is_action_just_pressed("Choose_Down"):
+				waiting_for_key = false
+				if grid_placement_y < 2:
+					if dungeon_grid[grid_placement_x][grid_placement_y] is not String or has_neighbour(grid_placement_x, grid_placement_y + 1):
+						grid_placement_y += 1
+						$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Up"):
+				waiting_for_key = false
+				if grid_placement_y > 0:
+					if dungeon_grid[grid_placement_x][grid_placement_y] is not String or has_neighbour(grid_placement_x, grid_placement_y - 1):
+						grid_placement_y -= 1
+						$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Right"):
+				waiting_for_key = false
+				if grid_placement_x < 3:
+					if dungeon_grid[grid_placement_x][grid_placement_y] is not String or has_neighbour(grid_placement_x + 1, grid_placement_y):
+						grid_placement_x += 1
+						$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Choose_Left"):
+				waiting_for_key = false
+				if grid_placement_x > 0:
+					if dungeon_grid[grid_placement_x][grid_placement_y] is not String or has_neighbour(grid_placement_x - 1, grid_placement_y):
+						grid_placement_x -= 1
+						$DungeonScreen/Backgrounds/Placer.position = placements[grid_placement_x][grid_placement_y].position
+				waiting_for_key = true
+			elif Input.is_action_just_pressed("Next_Text"):
+				waiting_for_key = false
+				if dungeon_grid[grid_placement_x][grid_placement_y] is String:
+					grids_placed += 1
+					$DungeonScreen/Backgrounds/Placer.hide()
+					dungeon_grid[grid_placement_x][grid_placement_y] = tiles[tile_index]
+					dungeon_grid[grid_placement_x][grid_placement_y].position = placements[grid_placement_x][grid_placement_y].position
+					dungeon_grid[grid_placement_x][grid_placement_y].scale = Vector2(1.29, 1.44)
+					tiles[tile_index].hover.hide()
+					for i in range(len(tiles)):
+						if tiles[i] != dungeon_grid[grid_placement_x][grid_placement_y]:
+							tiles[i].queue_free()
+					$DungeonScreen/Backgrounds/Placer.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
+					if grids_placed < 5:
+						inicial_placement = false
+						grid_placement = true
+						generate_tiles()
+					else:
+						run_dungeon()
+				else:
+					waiting_for_key = true
 	if Input.is_action_just_pressed("Player_Screen") and player_screen_bool and not player_screen_opened:
 		player_screen_opened = true
 		player_screen()
@@ -686,6 +711,29 @@ func generate_tiles():
 	tile_index = 0
 	tile_choosing = true
 	waiting_for_key = true
+	
+func has_neighbour(x, y):
+	var answer = false
+	if x > 0 and dungeon_grid[x - 1][y] is not String:
+		answer = true
+	if x < 3 and dungeon_grid[x + 1][y] is not String:
+		answer = true
+	if y < 2 and dungeon_grid[x][y + 1] is not String:
+		answer = true
+	if y > 0 and dungeon_grid[x][y - 1] is not String:
+		answer = true
+	if dungeon_grid[x][y] is not String:
+		answer = true
+	return answer
+	
+func run_dungeon():
+	var start
+	for x in range(len(dungeon_grid)):
+		for y in range(len(dungeon_grid[x])):
+			if dungeon_grid[x][y] is not String and dungeon_grid[x][y].beginning:
+				start = dungeon_grid[x][y]
+	print(start)
+		
 
 func _on_enemies_1_pressed() -> void:
 	close_combat_screen(enemy1)
