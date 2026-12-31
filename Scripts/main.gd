@@ -63,11 +63,15 @@ var end_combat = false
 var enemy_chosen
 var tile_markers
 var tiles = []
+var minimap_tiles = []
 var tile_choosing = false
 var tile_index
 var placements
 var grid_placement = false
 var inicial_placement = false
+var previous_dungeon_room = []
+var current_dungeon_room
+var next_dungeon_room = false
 var grid_placement_x = 0
 var grid_placement_y = 0
 var dungeon_grid
@@ -80,6 +84,7 @@ func _ready() -> void:
 	enemy_buttons = [$CombatScreen/ButtonsLaye/HBoxContainer/Enemies1, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies2, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies3, $CombatScreen/ButtonsLaye/HBoxContainer/Enemies4]
 	tile_markers = [$DungeonScreen/Markers/Tile1, $DungeonScreen/Markers/Tile2, $DungeonScreen/Markers/Tile3, $DungeonScreen/Markers/Tile4]
 	placements = [[$DungeonScreen/Markers/Placement1, $DungeonScreen/Markers/Placement5, $DungeonScreen/Markers/Placement9], [$DungeonScreen/Markers/Placement2, $DungeonScreen/Markers/Placement6, $DungeonScreen/Markers/Placement10], [$DungeonScreen/Markers/Placement3, $DungeonScreen/Markers/Placement7, $DungeonScreen/Markers/Placement11], [$DungeonScreen/Markers/Placement4, $DungeonScreen/Markers/Placement8, $DungeonScreen/Markers/Placement12]]
+	minimap_tiles = [[$DungeonMiniMap/DungeonMinimap1, $DungeonMiniMap/DungeonMinimap5, $DungeonMiniMap/DungeonMinimap9], [$DungeonMiniMap/DungeonMinimap2, $DungeonMiniMap/DungeonMinimap6, $DungeonMiniMap/DungeonMinimap10], [$DungeonMiniMap/DungeonMinimap3, $DungeonMiniMap/DungeonMinimap7, $DungeonMiniMap/DungeonMinimap11], [$DungeonMiniMap/DungeonMinimap4, $DungeonMiniMap/DungeonMinimap8, $DungeonMiniMap/DungeonMinimap12]]
 	player_setup()
 	session_setup()
 	run_session(sessions[session_index])
@@ -140,6 +145,13 @@ func _process(delta: float) -> void:
 					players[i].combat_scene(party_power_level, enemy_chosen.power)
 			enemy_chosen.hide()
 			scene_reset()
+		elif Input.is_action_just_pressed("Next_Text") and next_dungeon_room:
+			waiting_for_key = false
+			next_dungeon_room = false
+			current_dungeon_room.minimap.hide()
+			var next_room = next_room_finder()
+			if next_room is not String:
+				run_dungeon_room(next_room)
 		elif Input.is_action_just_pressed("Choose_Down") and tile_choosing:
 			waiting_for_key = false
 			tiles[tile_index].hover.hide()
@@ -209,6 +221,9 @@ func _process(delta: float) -> void:
 							tiles[i].queue_free()
 					$DungeonScreen/Backgrounds/Placer.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
 					dungeon_grid[grid_placement_x][grid_placement_y].beginning = true
+					dungeon_grid[grid_placement_x][grid_placement_y].text = "First Room of the Dungeon"
+					dungeon_grid[grid_placement_x][grid_placement_y].x = grid_placement_x
+					dungeon_grid[grid_placement_x][grid_placement_y].y = grid_placement_y
 					inicial_placement = false
 					grid_placement = true
 					generate_tiles()
@@ -252,6 +267,8 @@ func _process(delta: float) -> void:
 					dungeon_grid[grid_placement_x][grid_placement_y].position = placements[grid_placement_x][grid_placement_y].position
 					dungeon_grid[grid_placement_x][grid_placement_y].scale = Vector2(1.29, 1.44)
 					tiles[tile_index].hover.hide()
+					dungeon_grid[grid_placement_x][grid_placement_y].x = grid_placement_x
+					dungeon_grid[grid_placement_x][grid_placement_y].y = grid_placement_y
 					for i in range(len(tiles)):
 						if tiles[i] != dungeon_grid[grid_placement_x][grid_placement_y]:
 							tiles[i].queue_free()
@@ -261,6 +278,7 @@ func _process(delta: float) -> void:
 						grid_placement = true
 						generate_tiles()
 					else:
+						dungeon_grid[grid_placement_x][grid_placement_y].text = "Boss Room"
 						run_dungeon()
 				else:
 					waiting_for_key = true
@@ -728,11 +746,69 @@ func has_neighbour(x, y):
 	
 func run_dungeon():
 	var start
+	previous_dungeon_room = []
 	for x in range(len(dungeon_grid)):
 		for y in range(len(dungeon_grid[x])):
-			if dungeon_grid[x][y] is not String and dungeon_grid[x][y].beginning:
-				start = dungeon_grid[x][y]
-	print(start)
+			if dungeon_grid[x][y] is not String:
+				dungeon_grid[x][y].scale = Vector2(0.25, 0.25)
+				dungeon_grid[x][y].position = minimap_tiles[x][y].position
+				if dungeon_grid[x][y].beginning:
+					start = dungeon_grid[x][y]
+	$TextBackgrounds/FullTextBackground.show()
+	$Text_Layer/FullText.show()
+	$Session_Tracker.show()
+	$DungeonScreen/Texts/DungeonName.hide()
+	$DungeonScreen/Backgrounds/Grid.hide()
+	for i in range(len(players)):
+		players[i].show()
+	run_dungeon_room(start)
+
+func run_dungeon_room(room):
+	current_dungeon_room = room
+	room.minimap.show()
+	room.run()
+	waiting_for_key = true
+	next_dungeon_room = true
+		
+func next_room_finder():
+	print(current_dungeon_room)
+	print(previous_dungeon_room)
+	var options = []
+	if current_dungeon_room.x > 0 and dungeon_grid[current_dungeon_room.x - 1][current_dungeon_room.y] is not String:
+		if dungeon_grid[current_dungeon_room.x - 1][current_dungeon_room.y] not in previous_dungeon_room:
+			options.append(dungeon_grid[current_dungeon_room.x - 1][current_dungeon_room.y])
+	if current_dungeon_room.x < 3 and dungeon_grid[current_dungeon_room.x + 1][current_dungeon_room.y] is not String:
+		if dungeon_grid[current_dungeon_room.x + 1][current_dungeon_room.y] not in previous_dungeon_room:
+			options.append(dungeon_grid[current_dungeon_room.x + 1][current_dungeon_room.y])
+	if current_dungeon_room.y < 2 and dungeon_grid[current_dungeon_room.x][current_dungeon_room.y + 1] is not String:
+		if dungeon_grid[current_dungeon_room.x][current_dungeon_room.y + 1] not in previous_dungeon_room:
+			options.append(dungeon_grid[current_dungeon_room.x][current_dungeon_room.y + 1])
+	if current_dungeon_room.y > 0 and dungeon_grid[current_dungeon_room.x][current_dungeon_room.y - 1] is not String:
+		if dungeon_grid[current_dungeon_room.x][current_dungeon_room.y - 1] not in previous_dungeon_room:
+			options.append(dungeon_grid[current_dungeon_room.x][current_dungeon_room.y - 1])
+	if len(options) == 1:
+		if current_dungeon_room not in previous_dungeon_room:
+			previous_dungeon_room.append(current_dungeon_room)
+		return options[0]
+	elif len(options) > 1:
+		var next_index = randi_range(0, len(options) - 1)
+		if current_dungeon_room not in previous_dungeon_room:
+			previous_dungeon_room.append(current_dungeon_room)
+		return options[next_index]
+	else:
+		if len(previous_dungeon_room) == grids_placed:
+			return "Done"
+		else:
+			if current_dungeon_room not in previous_dungeon_room:
+				previous_dungeon_room.append(current_dungeon_room)
+				current_dungeon_room = previous_dungeon_room[-2]
+			else:
+				var index_previous = previous_dungeon_room.find(current_dungeon_room)
+				if index_previous != 0:
+					index_previous = index_previous - len(previous_dungeon_room)
+					current_dungeon_room = previous_dungeon_room[index_previous - 1]
+			var room_returned = next_room_finder()
+			return room_returned
 		
 
 func _on_enemies_1_pressed() -> void:

@@ -217,6 +217,7 @@ offset_left = 2.0
 offset_top = 9.0
 offset_right = 1926.0
 offset_bottom = 1076.0
+metadata/_edit_lock_ = true
 
 [node name="Player1Stats" type="Label" parent="PlayersScreen/Texts"]
 visible = false
@@ -552,6 +553,44 @@ position = Vector2(1321, 892)
 
 [node name="Placement12" type="Marker2D" parent="DungeonScreen/Markers"]
 position = Vector2(1641, 892)
+
+[node name="DungeonMiniMap" type="Node2D" parent="."]
+
+[node name="DungeonMinimap1" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(50, 50)
+
+[node name="DungeonMinimap2" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(112, 50)
+
+[node name="DungeonMinimap3" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(174, 50)
+
+[node name="DungeonMinimap4" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(236, 50)
+
+[node name="DungeonMinimap5" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(50, 105)
+
+[node name="DungeonMinimap6" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(112, 105)
+
+[node name="DungeonMinimap7" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(174, 105)
+
+[node name="DungeonMinimap8" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(236, 105)
+
+[node name="DungeonMinimap9" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(50, 160)
+
+[node name="DungeonMinimap10" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(112, 160)
+
+[node name="DungeonMinimap11" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(174, 160)
+
+[node name="DungeonMinimap12" type="Marker2D" parent="DungeonMiniMap"]
+position = Vector2(236, 160)
 
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 1" to="." method="_on_option_1_pressed"]
 [connection signal="pressed" from="Text_Layer/HBoxContainer/Option 2" to="." method="_on_option_2_pressed"]
